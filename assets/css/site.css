@@ -316,6 +316,10 @@ p {
   letter-spacing: -0.04em;
 }
 
+.h2 .soft {
+  color: var(--muted);
+}
+
 .h3 {
   margin: 0;
   font: 700 clamp(1.4rem, 1.15rem + 0.8vw, 1.75rem)/1.1 var(--font-display);
@@ -1675,6 +1679,33 @@ a.case-core:hover .case-arrow {
   font: 700 1.12rem/1.2 var(--font-display);
   letter-spacing: -0.02em;
   transition: transform 0.5s var(--ease-out);
+}
+
+.archive-row--stealth .archive-name,
+.archive-row--stealth .archive-desc {
+  color: var(--muted);
+}
+
+.archive-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px 3px 7px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font: 500 0.66rem/1.2 var(--font-mono);
+  letter-spacing: 0;
+  white-space: nowrap;
+  vertical-align: 0.14em;
+  color: var(--muted);
+}
+
+.archive-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 .archive-desc {
