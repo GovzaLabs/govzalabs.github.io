@@ -42,6 +42,10 @@
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-swing: cubic-bezier(0.45, 0, 0.55, 1);
 
+  /* Apple's continuous-corner icon shape (radius 22.37% of the side), and a 1px line along its edge */
+  --icon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M65.8 0C75.65 0 80.57 0 85.87 1.68C91.66 3.78 96.22 8.34 98.32 14.13C100 19.43 100 24.35 100 34.2L100 65.8C100 75.65 100 80.57 98.32 85.87C96.22 91.66 91.66 96.22 85.87 98.32C80.57 100 75.65 100 65.8 100L34.2 100C24.35 100 19.43 100 14.13 98.32C8.34 96.22 3.78 91.66 1.68 85.87C0 80.57 0 75.65 0 65.8L0 34.2C0 24.35 0 19.43 1.68 14.13C3.78 8.34 8.34 3.78 14.13 1.68C19.43 0 24.35 0 34.2 0Z'/%3E%3C/svg%3E");
+  --icon-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3CclipPath id='c'%3E%3Cpath d='M65.8 0C75.65 0 80.57 0 85.87 1.68C91.66 3.78 96.22 8.34 98.32 14.13C100 19.43 100 24.35 100 34.2L100 65.8C100 75.65 100 80.57 98.32 85.87C96.22 91.66 91.66 96.22 85.87 98.32C80.57 100 75.65 100 65.8 100L34.2 100C24.35 100 19.43 100 14.13 98.32C8.34 96.22 3.78 91.66 1.68 85.87C0 80.57 0 75.65 0 65.8L0 34.2C0 24.35 0 19.43 1.68 14.13C3.78 8.34 8.34 3.78 14.13 1.68C19.43 0 24.35 0 34.2 0Z'/%3E%3C/clipPath%3E%3Cpath d='M65.8 0C75.65 0 80.57 0 85.87 1.68C91.66 3.78 96.22 8.34 98.32 14.13C100 19.43 100 24.35 100 34.2L100 65.8C100 75.65 100 80.57 98.32 85.87C96.22 91.66 91.66 96.22 85.87 98.32C80.57 100 75.65 100 65.8 100L34.2 100C24.35 100 19.43 100 14.13 98.32C8.34 96.22 3.78 91.66 1.68 85.87C0 80.57 0 75.65 0 65.8L0 34.2C0 24.35 0 19.43 1.68 14.13C3.78 8.34 8.34 3.78 14.13 1.68C19.43 0 24.35 0 34.2 0Z' clip-path='url(%23c)' fill='none' stroke='%23000' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+
   --container: 1280px;
   --gutter: clamp(16px, 4vw, 40px);
 
@@ -950,7 +954,6 @@ p {
 .hs-widget-head img {
   width: 5.6cqw;
   height: 5.6cqw;
-  border-radius: 1.4cqw;
 }
 
 .hs-widget-head b {
@@ -1004,6 +1007,8 @@ p {
 }
 
 .hs-app {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1013,13 +1018,26 @@ p {
   animation-delay: calc(420ms + var(--i, 0) * 40ms);
 }
 
-.hs-app img {
+.hs-app img,
+.hs-app::before {
   width: 15.6cqw;
   height: 15.6cqw;
-  border-radius: 3.6cqw;
-  background: #FFF;
-  box-shadow: 0 1.4cqw 3.4cqw rgba(0, 0, 0, 0.3);
   transition: transform 0.45s var(--ease-spring), filter 0.2s;
+}
+
+.hs-app img {
+  background: #FFF;
+}
+
+/* The mask would cut off the icon's own shadow, so this casts it */
+.hs-app::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(50% - 7.8cqw);
+  z-index: -1;
+  border-radius: 3.6cqw;
+  box-shadow: 0 1.4cqw 3.4cqw rgba(0, 0, 0, 0.3);
 }
 
 .hs-app span {
@@ -1034,11 +1052,13 @@ p {
 }
 
 .hs-app:hover img,
+.hs-app:hover::before,
 .hs-dock-app:hover {
   transform: scale(1.08);
 }
 
 .hs-app:active img,
+.hs-app:active::before,
 .hs-dock-app:active {
   transform: scale(0.92);
   filter: brightness(0.85);
@@ -1089,6 +1109,8 @@ p {
 }
 
 .hs-dock-app {
+  position: relative;
+  isolation: isolate;
   display: grid;
   place-items: center;
   width: 15.6cqw;
@@ -1100,8 +1122,16 @@ p {
   transition: transform 0.45s var(--ease-spring), filter 0.2s;
 }
 
+.hs-dock-app::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tile);
+}
+
 .tile-tg {
-  background: linear-gradient(180deg, #3CB3EC, #1F94CF);
+  --tile: linear-gradient(180deg, #3CB3EC, #1F94CF);
   color: #FFF;
 }
 
@@ -1112,7 +1142,7 @@ p {
 }
 
 .tile-wa {
-  background: linear-gradient(180deg, #5FE07A, #22BE57);
+  --tile: linear-gradient(180deg, #5FE07A, #22BE57);
   color: #FFF;
 }
 
@@ -1124,7 +1154,7 @@ p {
 .tile-gl {
   --mark-bg: #F2F0EB;
   --mark-fg: #121211;
-  background: var(--mark-bg);
+  --tile: #F2F0EB;
 }
 
 .tile-gl svg {
@@ -1185,7 +1215,6 @@ p {
 .float-card-mark {
   width: 40px;
   height: 40px;
-  border-radius: 23%;
   background: var(--mark-bg);
   flex: none;
 }
@@ -1193,7 +1222,6 @@ p {
 .float-card img {
   width: 40px;
   height: 40px;
-  border-radius: 23%;
   flex: none;
 }
 
@@ -1471,12 +1499,47 @@ a.case-core:hover .case-arrow {
   margin-top: auto;
 }
 
+/* App icon shape. A mask cuts off shadows, so a wrapper around the picture casts them. */
+.hs-app img,
+.hs-widget-head img,
+.hs-dock-app::before,
+.float-card img,
+.float-card-mark,
+.app-icon img,
+.product-icon img {
+  -webkit-mask: var(--icon-shape) center / 100% 100% no-repeat;
+  mask: var(--icon-shape) center / 100% 100% no-repeat;
+}
+
+.app-icon,
+.product-icon {
+  position: relative;
+  display: block;
+  flex: none;
+  border-radius: 22.37%;
+}
+
+.app-icon img,
+.product-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.app-icon::after,
+.product-icon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--line-2);
+  -webkit-mask: var(--icon-edge) center / 100% 100% no-repeat;
+  mask: var(--icon-edge) center / 100% 100% no-repeat;
+}
+
 .app-icon {
   width: 52px;
   height: 52px;
-  flex: none;
-  border-radius: 23%;
-  box-shadow: 0 0 0 1px var(--line-2), 0 8px 16px -10px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 8px 16px -10px rgba(0, 0, 0, 0.45);
 }
 
 .app-icon--sm {
@@ -2376,8 +2439,7 @@ a.case-core:hover .case-arrow {
 .product-icon {
   width: clamp(72px, 9vw, 96px);
   height: clamp(72px, 9vw, 96px);
-  border-radius: 23%;
-  box-shadow: 0 0 0 1px var(--line-2), 0 16px 30px -18px rgba(40, 60, 120, 0.6);
+  box-shadow: 0 16px 30px -18px rgba(40, 60, 120, 0.6);
 }
 
 .product-title {

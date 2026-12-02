@@ -27,7 +27,8 @@ The checkout on the VPS is `/home/apps/govzalabs`, mounted read-only into the
 ssh govza-vps 'git -C /home/apps/govzalabs pull --ff-only'
 ```
 
-The new files are live at once. Only a change in `deploy/` needs more:
+The new files are live at once. Browsers keep `site.css` for 10 minutes, so after
+changing it raise its `?v=` in `index.html`, `azkar/index.html` and `404.html`. Only a change in `deploy/` needs more:
 
 ```bash
 ssh govza-vps 'docker exec govzalabs-site nginx -t && docker exec govzalabs-site nginx -s reload'   # deploy/nginx
