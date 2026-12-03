@@ -257,6 +257,27 @@
     });
   }
 
+  /* ---------- Upcoming projects: downloads that never quite finish ---------- */
+
+  if (!reduceMotion.matches) {
+    document.querySelectorAll('[data-download]').forEach((icon) => {
+      let progress = parseFloat(icon.style.getPropertyValue('--progress'));
+      let timer;
+
+      // Mostly a crawl, now and then a chunk; about 7% in the first minute, and ever slower towards 96%.
+      const tick = () => {
+        progress += (96 - progress) * 0.02 * Math.random() ** 6;
+        icon.style.setProperty('--progress', `${progress.toFixed(2)}%`);
+        timer = setTimeout(tick, 900 + Math.random() * 2600);
+      };
+
+      new IntersectionObserver(([entry]) => {
+        clearTimeout(timer);
+        if (entry.isIntersecting) timer = setTimeout(tick, 900);
+      }).observe(icon);
+    });
+  }
+
   /* ---------- Screenshot gallery (product pages) ---------- */
 
   document.querySelectorAll('[data-gallery]').forEach((gallery) => {

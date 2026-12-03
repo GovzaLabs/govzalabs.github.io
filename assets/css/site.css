@@ -1063,17 +1063,57 @@ p {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
+/* An app that is still downloading, as iOS shows it: a dimmed icon, a ring, a filling pie */
+@property --progress {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 0%;
+}
+
+.hs-app--loading {
+  transition: --progress 0.6s var(--ease-out);
+}
+
+.hs-app--loading img {
+  filter: brightness(0.8);
+}
+
+.hs-app--loading::after {
+  --ring: radial-gradient(closest-side, transparent calc(50% - 0.5px), #000 50%, #000 calc(60% - 0.5px), transparent 60%);
+  --pie: conic-gradient(#000 var(--progress), transparent 0);
+  --disc: radial-gradient(closest-side, #000 50%, transparent calc(50% + 0.5px));
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(50% - 7.8cqw);
+  z-index: 1;
+  width: 15.6cqw;
+  height: 15.6cqw;
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-mask: var(--ring), var(--pie), var(--disc);
+  -webkit-mask-composite: source-over, source-in;
+  mask: var(--ring), var(--pie), var(--disc);
+  mask-composite: add, intersect;
+  transition: transform 0.45s var(--ease-spring);
+}
+
 .hs-app:hover img,
 .hs-app:hover::before,
+.hs-app--loading:hover::after,
 .hs-dock-app:hover {
   transform: scale(1.08);
 }
 
 .hs-app:active img,
 .hs-app:active::before,
+.hs-app--loading:active::after,
 .hs-dock-app:active {
   transform: scale(0.92);
   filter: brightness(0.85);
+}
+
+.hs-app--loading:active img {
+  filter: brightness(0.65);
 }
 
 .hs-app:focus-visible,
@@ -1270,6 +1310,31 @@ p {
   animation-delay: 1.55s, 2.6s;
 }
 
+/* Next to the phone's last two apps, the card shrinks with the phone so that it does not cover them */
+@media (max-width: 1359.98px) {
+  .float-card--rating {
+    gap: calc(var(--phone-w) * 0.025);
+    padding: calc(var(--phone-w) * 0.03);
+    padding-right: calc(var(--phone-w) * 0.035);
+    font-size: calc(var(--phone-w) * 0.037);
+  }
+
+  .float-card--rating img {
+    width: calc(var(--phone-w) * 0.1);
+    height: calc(var(--phone-w) * 0.1);
+  }
+
+  .float-card--rating .float-card-rating {
+    gap: calc(var(--phone-w) * 0.02);
+    font-size: calc(var(--phone-w) * 0.052);
+  }
+
+  .float-card--rating .stars svg {
+    width: calc(var(--phone-w) * 0.038);
+    height: calc(var(--phone-w) * 0.038);
+  }
+}
+
 @media (min-width: 1100px) {
   .float-card--notify {
     top: -4%;
@@ -1277,7 +1342,7 @@ p {
   }
 
   .float-card--rating {
-    right: -6%;
+    right: -9%;
   }
 }
 
@@ -1665,6 +1730,7 @@ a.case-core:hover .case-arrow {
   row-gap: 3px;
   padding: 16px 0 18px;
   border-radius: 14px;
+  scroll-margin-top: 34px; /* a row not revealed yet is this much lower, so a jump to it would end under the header */
   transition: background-color 0.3s;
 }
 
