@@ -2736,6 +2736,151 @@ a.case-core:hover .case-arrow {
   color: var(--ink-2);
 }
 
+/* ---------- App documents: support, privacy, terms ---------- */
+
+.doc-page {
+  padding: clamp(116px, 13vw, 168px) var(--gutter) clamp(64px, 8vw, 104px);
+}
+
+.doc {
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.doc article + article {
+  margin-top: clamp(72px, 9vw, 112px);
+  padding-top: clamp(48px, 6vw, 72px);
+  border-top: 1px solid var(--line);
+}
+
+.doc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font: 500 0.8rem/1 var(--font-mono);
+  color: var(--muted);
+}
+
+.doc-app {
+  margin: 0;
+}
+
+.doc h1 {
+  margin: 20px 0 0;
+  font: 700 clamp(2rem, 1.5rem + 2.4vw, 3.25rem)/1.05 var(--font-display);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.doc-date {
+  margin: 14px 0 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.doc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 28px 0 40px;
+}
+
+.doc-tabs a {
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  color: var(--ink-2);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.doc-tabs a:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.doc-tabs a[aria-current] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.doc h2 {
+  margin: 44px 0 12px;
+  font: 700 1.375rem/1.2 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.doc p,
+.doc li,
+.doc dd {
+  color: var(--ink-2);
+}
+
+.doc .doc-app,
+.doc .doc-date {
+  color: var(--muted);
+}
+
+.doc article > p:not(.doc-date) {
+  margin: 0 0 14px;
+}
+
+.doc .doc-lead {
+  font-size: 1.1875rem;
+  color: var(--ink);
+}
+
+.doc ul {
+  margin: 0 0 14px;
+  padding-left: 1.2em;
+  list-style: disc;
+}
+
+.doc li {
+  margin: 0 0 8px;
+}
+
+.doc li::marker {
+  color: var(--faint);
+}
+
+.doc dl {
+  margin: 0;
+}
+
+.doc dt {
+  margin: 22px 0 4px;
+  font-weight: 600;
+}
+
+.doc dd {
+  margin: 0;
+}
+
+.doc article > p a,
+.doc li a,
+.doc dd a,
+.doc-lang {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.doc-footer {
+  padding: 0 var(--gutter) calc(32px + env(safe-area-inset-bottom));
+}
+
+.doc-footer .footer-legal {
+  max-width: 720px;
+  margin-inline: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
 /* ---------- 404 ---------- */
 
 .not-found {
