@@ -2747,12 +2747,6 @@ a.case-core:hover .case-arrow {
   margin-inline: auto;
 }
 
-.doc article + article {
-  margin-top: clamp(72px, 9vw, 112px);
-  padding-top: clamp(48px, 6vw, 72px);
-  border-top: 1px solid var(--line);
-}
-
 .doc-top {
   display: flex;
   align-items: center;
@@ -2824,7 +2818,7 @@ a.case-core:hover .case-arrow {
   color: var(--muted);
 }
 
-.doc article > p:not(.doc-date) {
+.doc > p:not(.doc-date) {
   margin: 0 0 14px;
 }
 
@@ -2860,7 +2854,7 @@ a.case-core:hover .case-arrow {
   margin: 0;
 }
 
-.doc article > p a,
+.doc > p a,
 .doc li a,
 .doc dd a,
 .doc-lang {

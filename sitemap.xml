@@ -2,7 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://govzalabs.ru/</loc></url>
   <url><loc>https://govzalabs.ru/azkar/</loc></url>
-  <url><loc>https://govzalabs.ru/azkar/support/</loc></url>
-  <url><loc>https://govzalabs.ru/azkar/privacy/</loc></url>
-  <url><loc>https://govzalabs.ru/azkar/terms/</loc></url>
+  <url><loc>https://govzalabs.ru/info?app=azkar&amp;type=support&amp;lang=ru</loc></url>
+  <url><loc>https://govzalabs.ru/info?app=azkar&amp;type=support&amp;lang=en</loc></url>
+  <url><loc>https://govzalabs.ru/info?app=azkar&amp;type=privacy&amp;lang=ru</loc></url>
+  <url><loc>https://govzalabs.ru/info?app=azkar&amp;type=privacy&amp;lang=en</loc></url>
+  <url><loc>https://govzalabs.ru/info?app=azkar&amp;type=terms&amp;lang=ru</loc></url>
+  <url><loc>https://govzalabs.ru/info?app=azkar&amp;type=terms&amp;lang=en</loc></url>
 </urlset>

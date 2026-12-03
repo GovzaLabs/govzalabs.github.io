@@ -9,7 +9,7 @@ GitHub Pages still publishes the same files at https://govzalabs.github.io.
 | --- | --- |
 | `index.html` | Home page |
 | `azkar/` | Azkar product page |
-| `azkar/`, `darb/`, `surayya/` → `support/`, `privacy/`, `terms/` | Each app's support page, privacy policy and terms, in Russian and English (`#en`); see below |
+| `info/` | Each app's support page, privacy policy and terms; see below |
 | `404.html` | Not-found page |
 | `assets/css/site.css` | All styles; colour and type tokens for light and dark themes at the top |
 | `assets/js/site.js` | Theme toggle, header, mobile menu, scroll reveals, project previews |
@@ -21,14 +21,22 @@ Run locally: `python3 -m http.server` in the repo root, then open http://localho
 
 ## App documents
 
-The stores and the apps link to `/<app>/support/`, `/<app>/privacy/` and `/<app>/terms/`, so these
-addresses must not change. Both languages are on one page, Russian first. Change a policy in both, with its
-date, when an app starts keeping a new kind of data. The pages load no analytics.
+Every app's documents have one address, which the stores and the apps link to, so it must not change:
+
+    https://govzalabs.ru/info?app=darb&type=privacy&lang=ru
+
+`type` is `support`, `privacy` or `terms`; `lang` is `ru` or `en`. nginx (`deploy/nginx`) answers with
+`info/<app>/<type>.<lang>.html`, one language per page; without `lang`, or in a language there is no
+file for, with the Russian one; without `type`, with support. An unknown app or type is a 404. The
+folder is not served in any other way, so this does not work on GitHub Pages or under
+`python3 -m http.server`; there, open the files themselves.
+
+For another app, copy a folder in `info/`, and replace the name, the addresses and the text; nginx
+needs no change. Change a policy in both languages, with its date, when an app starts keeping a new
+kind of data. The pages load no analytics.
 
 Darb and Surayya are not announced on the site yet: their pages are `noindex`, left out of
-`sitemap.xml` and linked from nowhere, and `/darb/` and `/surayya/` only lead on to the support page.
-
-For another app, copy a folder and replace the name, the addresses in the head and the text.
+`sitemap.xml` and linked from nowhere.
 
 ## Publishing
 
