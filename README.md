@@ -35,8 +35,8 @@ For another app, copy a folder in `info/`, and replace the name, the addresses a
 needs no change. Change a policy in both languages, with its date, when an app starts keeping a new
 kind of data. The pages load no analytics.
 
-Darb and Surayya are not announced on the site yet: their pages are `noindex`, left out of
-`sitemap.xml` and linked from nowhere.
+Darb is not announced on the site yet: its pages are `noindex`, left out of `sitemap.xml` and
+linked from nowhere. When it is, drop the `noindex` and add its six addresses to the sitemap, as for Surayya.
 
 ## Publishing
 
