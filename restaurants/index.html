@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Своё приложение доставки для ресторана | Govza Labs</title>
-  <meta name="description" content="Готовая платформа под брендом вашего ресторана: приложения для iPhone и Android, сайт для заказов и панель управления. Работает с iiko, МойСклад и ЮKassa.">
+  <meta name="description" content="Готовая платформа под брендом вашего ресторана: приложения для iPhone и Android, сайт для заказов и панель управления. Связь с кассой, оплата картой и СБП.">
   <link rel="canonical" href="https://govzalabs.ru/restaurants/">
 
   <meta property="og:type" content="website">
@@ -41,10 +41,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400..700&family=Wix+Madefor+Display:wght@500..800&display=swap">
   <link rel="stylesheet" href="/assets/css/site.css?v=7">
-  <link rel="stylesheet" href="/restaurants/restaurants.css?v=1">
+  <link rel="stylesheet" href="/restaurants/restaurants.css?v=2">
 
   <script defer src="/assets/js/site.js"></script>
-  <script defer src="/restaurants/restaurants.js?v=1"></script>
+  <script defer src="/restaurants/restaurants.js?v=2"></script>
   <script type="module" async src="/assets/js/analytics.js"></script>
 </head>
 
@@ -150,9 +150,9 @@
           </div>
         </div>
 
-        <div class="r-demo" data-demo>
+        <div class="r-demo" data-demo data-branded>
           <fieldset class="r-switch">
-            <legend>Смените бренд — приложение останется тем&nbsp;же</legend>
+            <legend class="sr-only">Бренд в&nbsp;примере</legend>
             <div class="r-tabs">
               <label><input type="radio" name="brand" value="hingal" checked><span>Хингал Чам</span></label>
               <label><input type="radio" name="brand" value="badger"><span>Сытый барсук</span></label>
@@ -196,7 +196,7 @@
     </section>
 
     <!-- SCREENS -->
-    <section class="section section--alt" id="screens" aria-labelledby="screens-title">
+    <section class="section section--alt" id="screens" data-branded aria-labelledby="screens-title">
       <div class="container">
         <div class="gallery-head">
           <div>
@@ -210,12 +210,12 @@
         </div>
       </div>
       <ul class="gallery r-gallery" data-gallery tabindex="0" aria-label="Экраны приложения">
-        <li><img src="/restaurants/img/screen-menu.webp" alt="Экран приложения «Хингал Чам»: меню с историями" width="640" height="1391" loading="lazy" decoding="async"><h3>Меню с&nbsp;историями</h3><p>Новинки и&nbsp;акции — над категориями, блюда — крупными фото.</p></li>
-        <li><img src="/restaurants/img/screen-dish-hingal-oil.webp" alt="Экран приложения «Хингал Чам»: блюдо по вкусу" width="640" height="1391" loading="lazy" decoding="async"><h3>Блюдо по&nbsp;вкусу</h3><p>Размер, добавки, начинка. Калории и&nbsp;состав тут же.</p></li>
-        <li><img src="/restaurants/img/screen-delivery.webp" alt="Экран приложения «Хингал Чам»: адрес на карте" width="640" height="1391" loading="lazy" decoding="async"><h3>Адрес на&nbsp;карте</h3><p>Подсказки при вводе и&nbsp;стоимость доставки до&nbsp;оформления.</p></li>
-        <li><img src="/restaurants/img/screen-cart-points.webp" alt="Экран приложения «Хингал Чам»: корзина в один экран" width="640" height="1391" loading="lazy" decoding="async"><h3>Корзина в&nbsp;один экран</h3><p>Баллы, время, получатель и&nbsp;соусы к&nbsp;выбранным блюдам.</p></li>
-        <li><img src="/restaurants/img/screen-order.webp" alt="Экран приложения «Хингал Чам»: заказ по этапам" width="640" height="1391" loading="lazy" decoding="async"><h3>Заказ по&nbsp;этапам</h3><p>Гость видит, что&nbsp;происходит с&nbsp;заказом и&nbsp;к&nbsp;какому времени его ждать.</p></li>
-        <li><img src="/restaurants/img/screen-points.webp" alt="Экран приложения «Хингал Чам»: баллы за заказы" width="640" height="1391" loading="lazy" decoding="async"><h3>Баллы за&nbsp;заказы</h3><p>Кешбэк и&nbsp;правила списания вы задаёте сами.</p></li>
+        <li><div class="r-shot"><img src="/restaurants/img/screen-menu.webp" alt="Экран приложения «Хингал Чам»: меню с историями" width="640" height="1391" loading="lazy" decoding="async"><div class="r-mini" data-screen="menu" aria-hidden="true" hidden></div></div><h3>Меню с&nbsp;историями</h3><p>Новинки и&nbsp;акции — над категориями, блюда — крупными фото.</p></li>
+        <li><div class="r-shot"><img src="/restaurants/img/screen-dish-hingal-oil.webp" alt="Экран приложения «Хингал Чам»: блюдо по вкусу" width="640" height="1391" loading="lazy" decoding="async"><div class="r-mini" data-screen="dish-hingal-oil" aria-hidden="true" hidden></div></div><h3>Блюдо по&nbsp;вкусу</h3><p>Размер, добавки, начинка. Калории и&nbsp;состав тут же.</p></li>
+        <li><div class="r-shot"><img src="/restaurants/img/screen-delivery.webp" alt="Экран приложения «Хингал Чам»: адрес на карте" width="640" height="1391" loading="lazy" decoding="async"><div class="r-mini" data-screen="delivery" aria-hidden="true" hidden></div></div><h3>Адрес на&nbsp;карте</h3><p>Подсказки при вводе и&nbsp;стоимость доставки до&nbsp;оформления.</p></li>
+        <li><div class="r-shot"><img src="/restaurants/img/screen-cart-points.webp" alt="Экран приложения «Хингал Чам»: корзина в один экран" width="640" height="1391" loading="lazy" decoding="async"><div class="r-mini" data-screen="cart-points" aria-hidden="true" hidden></div></div><h3>Корзина в&nbsp;один экран</h3><p>Баллы, время, получатель и&nbsp;соусы к&nbsp;выбранным блюдам.</p></li>
+        <li><div class="r-shot"><img src="/restaurants/img/screen-order.webp" alt="Экран приложения «Хингал Чам»: заказ по этапам" width="640" height="1391" loading="lazy" decoding="async"><div class="r-mini" data-screen="order" aria-hidden="true" hidden></div></div><h3>Заказ по&nbsp;этапам</h3><p>Гость видит, что&nbsp;происходит с&nbsp;заказом и&nbsp;к&nbsp;какому времени его ждать.</p></li>
+        <li><div class="r-shot"><img src="/restaurants/img/screen-points.webp" alt="Экран приложения «Хингал Чам»: баллы за заказы" width="640" height="1391" loading="lazy" decoding="async"><div class="r-mini" data-screen="points" aria-hidden="true" hidden></div></div><h3>Баллы за&nbsp;заказы</h3><p>Кешбэк и&nbsp;правила списания вы задаёте сами.</p></li>
       </ul>
       <div class="container"><a class="contact-alt" href="https://hingal-cham.ru/" target="_blank" rel="noopener">Посмотреть сайт «Хингал Чам» <svg aria-hidden="true"><use href="#i-arrow-ur" /></svg></a></div>
     </section>
@@ -231,13 +231,13 @@
         <div class="r-bento">
           <article class="r-cell r-cell--7" data-reveal>
             <h3>Спросите ассистента о&nbsp;ресторане</h3>
-            <p>Подключите Claude или&nbsp;ChatGPT к&nbsp;заказам и&nbsp;меню. Имена, телефоны и&nbsp;адреса гостей ассистент не&nbsp;видит.</p>
+            <p>Подключите Claude или&nbsp;ChatGPT к&nbsp;заказам и&nbsp;меню.</p>
             <div class="r-pic r-chat"><p>Какой филиал вчера принял больше всего заказов?</p><p>Московский: 64 заказа, на&nbsp;12 больше, чем позавчера. Чаще всего брали пирог с&nbsp;курицей и&nbsp;грибами.</p></div>
           </article>
           <article class="r-cell r-cell--5" data-reveal style="--d: 1">
             <h3>Заказ на&nbsp;экране блокировки</h3>
             <p>Гость следит за&nbsp;заказом, не&nbsp;открывая приложение.</p>
-            <div class="r-pic r-lock"><div><img src="/assets/img/icons/hingalcham.webp" alt="" width="28" height="28" loading="lazy">Хингал Чам<span>к 19:40</span></div><strong>Курьер уже едет</strong><div class="hs-progress" aria-hidden="true"><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i></i></div></div>
+            <div class="r-pic r-lock" data-branded><div><i class="r-mark" data-mark></i><b data-name>Хингал Чам</b><span>к 19:40</span></div><strong>Курьер уже едет</strong><div class="hs-progress" aria-hidden="true"><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i></i></div></div>
           </article>
           <article class="r-cell" data-reveal>
             <h3>Рассылки, которые возвращают</h3>
@@ -266,13 +266,13 @@
           <h2 class="h2" id="features-title" data-reveal style="--d: 1">Что&nbsp;умеет платформа</h2>
           <p class="section-lead" data-reveal style="--d: 2">Каждая часть — отдельный модуль. Включаем то, что&nbsp;нужно вам, остальное не&nbsp;мешает.</p>
         </header>
-        <div class="r-group"><h3>Заказ и доставка</h3><ul><li><b>Доставка и&nbsp;самовывоз</b>Как&nbsp;можно скорее или&nbsp;к&nbsp;выбранному времени.</li><li><b>Зоны доставки</b>Своя стоимость в&nbsp;каждой. Минимальная сумма — у&nbsp;филиала.</li><li><b>Подсказки адресов</b>Яндекс или&nbsp;2ГИС, плюс точка на&nbsp;карте.</li><li><b>Заказ другому человеку</b>С&nbsp;именем и&nbsp;телефоном получателя.</li><li><b>Комментарий к&nbsp;блюду</b>Отдельно к&nbsp;каждой позиции, а&nbsp;не&nbsp;одной строкой.</li><li><b>Курьер на&nbsp;карте</b>Если касса или&nbsp;служба доставки передаёт его координаты.</li></ul></div>
-        <div class="r-group"><h3>Меню</h3><ul><li><b>Опции, размеры и&nbsp;варианты</b>Одна карточка вместо десяти похожих.</li><li><b>Фото и&nbsp;видео блюд</b>Загружаются прямо в&nbsp;панели.</li><li><b>Состав, КБЖУ, аллергены</b>На&nbsp;странице каждого блюда.</li><li><b>Цены по&nbsp;филиалам</b>Одно меню, разные цены.</li><li><b>Стоп-листы из&nbsp;iiko</b>Закончившееся блюдо нельзя заказать.</li><li><b>Меню на&nbsp;нескольких языках</b>Переводятся блюда, опции и&nbsp;истории.</li></ul></div>
-        <div class="r-group"><h3>Оплата и вход</h3><ul><li><b>Карта и&nbsp;СБП</b>Через ваш магазин в&nbsp;ЮKassa.</li><li><b>Сохранённые карты</b>Следующий заказ — без&nbsp;ввода номера.</li><li><b>Вход по&nbsp;звонку</b>Без&nbsp;СМС и&nbsp;кодов: гость звонит на&nbsp;показанный номер.</li><li><b>Вход через Telegram</b>Номер подтверждает Telegram.</li></ul></div>
+        <div class="r-group"><h3>Заказ и доставка</h3><ul><li><b>Доставка и&nbsp;самовывоз</b>Как&nbsp;можно скорее или&nbsp;к&nbsp;выбранному времени.</li><li><b>Зоны доставки</b>Своя стоимость в&nbsp;каждой. Минимальная сумма — у&nbsp;филиала.</li><li><b>Подсказки адресов</b>Яндекс или&nbsp;2ГИС.</li><li><b>Заказ другому человеку</b>С&nbsp;именем и&nbsp;телефоном получателя.</li><li><b>Комментарий к&nbsp;блюду</b>Отдельно к&nbsp;каждой позиции, а&nbsp;не&nbsp;одной строкой.</li><li><b>Курьер на&nbsp;карте</b>Если касса или&nbsp;служба доставки передаёт его координаты.</li></ul></div>
+        <div class="r-group"><h3>Меню</h3><ul><li><b>Опции, размеры и&nbsp;варианты</b>Одна карточка вместо десяти похожих.</li><li><b>Фото и&nbsp;видео блюд</b>Загружаются прямо в&nbsp;панели.</li><li><b>Состав, КБЖУ, аллергены</b>На&nbsp;странице каждого блюда.</li><li><b>Цены по&nbsp;филиалам</b>Одно меню, разные цены.</li><li><b>Связь с&nbsp;кассой</b>iiko, r_keeper, МойСклад или&nbsp;другая система.</li><li><b>Меню на&nbsp;нескольких языках</b>Переводятся блюда, опции и&nbsp;истории.</li></ul></div>
+        <div class="r-group"><h3>Оплата и вход</h3><ul><li><b>Карта и&nbsp;СБП</b>Через ЮKassa или&nbsp;другой платёжный сервис.</li><li><b>Сохранённые карты</b>Следующий заказ — без&nbsp;ввода номера.</li><li><b>Вход по&nbsp;звонку</b>Без&nbsp;СМС и&nbsp;кодов: гость звонит на&nbsp;показанный номер.</li></ul></div>
         <div class="r-group"><h3>Маркетинг</h3><ul><li><b>Программа лояльности</b>Начисление, списание и&nbsp;срок жизни баллов.</li><li><b>Истории</b>Фото и&nbsp;видео с&nbsp;кнопкой, которая ведёт на&nbsp;блюдо.</li><li><b>Рассылки</b>Сразу или&nbsp;по&nbsp;расписанию, с&nbsp;выбором получателей.</li><li><b>Допродажи</b>К&nbsp;заказу предлагается то, что&nbsp;с&nbsp;ним берут.</li><li><b>Отзывы</b>Отдельные оценки заказа и&nbsp;доставки.</li><li><b>Заставка</b>Своё видео или&nbsp;фото при запуске, хоть на&nbsp;время акции.</li></ul></div>
         <div class="r-group"><h3>Управление</h3><ul><li><b>Заказы и&nbsp;гости</b>Поиск, фильтры, итоги и&nbsp;история каждого гостя.</li><li><b>Корзины</b>Видно, что&nbsp;гости выбрали, но ещё не&nbsp;заказали.</li><li><b>Внешний вид</b>Цвета, логотип, шрифт, карта, виджет заказа.</li><li><b>Аналитика</b>Своя, без&nbsp;передачи данных сторонним сервисам.</li><li><b>Выгрузка</b>Таблица в&nbsp;PDF с&nbsp;вашим логотипом или&nbsp;JSON.</li><li><b>Панель на&nbsp;вашем домене</b>Например, admin.ваш-ресторан.ru.</li></ul></div>
         <div class="r-group"><h3>Магазины приложений</h3><ul><li><b>Скриншоты</b>Редактор и&nbsp;публикация в&nbsp;App Store, Google Play и&nbsp;RuStore.</li><li><b>Описания</b>Тексты страницы приложения правятся в&nbsp;панели.</li><li><b>Ответы на&nbsp;отзывы</b>App Store и&nbsp;Google Play в&nbsp;одном списке.</li><li><b>Быстрые обновления</b>Многие правки приходят без&nbsp;новой версии в&nbsp;магазине.</li></ul></div>
-        <div class="r-group"><h3>Работает с</h3><ul class="r-works"><li>iiko</li><li>МойСклад</li><li>ЮKassa</li><li>СБП</li><li>Яндекс Карты</li><li>2ГИС</li><li>Telegram</li><li>App Store</li><li>Google Play</li><li>RuStore</li><li>Claude</li><li>ChatGPT</li><li>Открытый API</li></ul></div>
+        <div class="r-group"><h3>Работает с</h3><ul class="r-works"><li>iiko</li><li>МойСклад</li><li>ЮKassa</li><li>СБП</li><li>Яндекс Карты</li><li>2ГИС</li><li>App Store</li><li>Google Play</li><li>RuStore</li><li>Claude</li><li>ChatGPT</li></ul></div>
       </div>
     </section>
 
@@ -287,7 +287,7 @@
         <div class="r-tiers">
           <article class="r-tier" data-reveal style="--d: 0">
             <h3>Сайт</h3><p>Для&nbsp;одного заведения, которому пора принимать заказы самому.</p>
-            <ul><li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Сайт для&nbsp;заказов на&nbsp;вашем домене</span></li><li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Панель управления</span></li><li><svg aria-hidden="true"><use href="#i-check" /></svg><span>iiko или&nbsp;МойСклад</span></li><li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Карта и&nbsp;СБП через ЮKassa</span></li><li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Баллы, зоны доставки, филиалы</span></li></ul>
+            <ul><li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Сайт для&nbsp;заказов на&nbsp;вашем домене</span></li><li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Панель управления</span></li><li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Связь с&nbsp;кассой</span></li><li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Оплата картой и&nbsp;СБП</span></li><li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Баллы, зоны доставки, филиалы</span></li></ul>
             <a class="btn btn--ghost btn--block" href="https://t.me/avoc0der" target="_blank" rel="noopener" aria-label="Узнать цену тарифа «Сайт»">Узнать цену</a>
           </article>
           <article class="r-tier r-tier--main" data-reveal style="--d: 1">
@@ -308,7 +308,7 @@
             <tbody>
               <tr><th scope="row">Сайт для&nbsp;заказов</th><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td></tr>
               <tr><th scope="row">Панель и&nbsp;роли сотрудников</th><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td></tr>
-              <tr><th scope="row">iiko или&nbsp;МойСклад</th><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td></tr>
+              <tr><th scope="row">Связь с&nbsp;кассой</th><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td></tr>
               <tr><th scope="row">Оплата картой и&nbsp;СБП</th><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td></tr>
               <tr><th scope="row">Программа лояльности</th><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td></tr>
               <tr><th scope="row">Филиалы и&nbsp;зоны доставки</th><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td></tr>
@@ -339,7 +339,7 @@
         </header>
         <ol class="steps r-steps">
           <li class="step" data-reveal style="--d: 0"><span class="step-num">1</span><h3 class="step-title">Бренд</h3><p>Берём логотип, цвета и&nbsp;фото блюд, настраиваем внешний вид.</p><p class="step-out">Итог: ваше приложение на&nbsp;телефоне</p></li>
-          <li class="step" data-reveal style="--d: 1"><span class="step-num">2</span><h3 class="step-title">Касса и оплата</h3><p>Подключаем iiko или&nbsp;МойСклад и&nbsp;ЮKassa. Меню загружается само.</p><p class="step-out">Итог: настоящее меню и&nbsp;цены</p></li>
+          <li class="step" data-reveal style="--d: 1"><span class="step-num">2</span><h3 class="step-title">Касса и оплата</h3><p>Подключаем кассу и&nbsp;приём оплаты. Меню загружается само.</p><p class="step-out">Итог: настоящее меню и&nbsp;цены</p></li>
           <li class="step" data-reveal style="--d: 2"><span class="step-num">3</span><h3 class="step-title">Проверка</h3><p>Ваша команда проходит путь заказа от&nbsp;корзины до&nbsp;кухни.</p><p class="step-out">Итог: пробные заказы на&nbsp;кассе</p></li>
           <li class="step" data-reveal style="--d: 3"><span class="step-num">4</span><h3 class="step-title">Публикация</h3><p>Отправляем приложения в&nbsp;магазины и&nbsp;включаем сайт.</p><p class="step-out">Итог: первые заказы гостей</p></li>
         </ol>
@@ -354,10 +354,9 @@
           <h2 class="h2" id="faq-title" data-reveal style="--d: 1">Что&nbsp;обычно спрашивают</h2>
         </header>
         <div class="r-faq" data-reveal>
-          <details><summary>У&nbsp;нас уже есть приложение. Гости потеряются?<svg aria-hidden="true"><use href="#i-plus" /></svg></summary><p>Нет. Для&nbsp;«Хингал Чам» мы заменили прежнее приложение обычным обновлением и&nbsp;перенесли гостей, историю заказов и&nbsp;баллы. Что&nbsp;удастся перенести у&nbsp;вас, зависит от&nbsp;нынешнего поставщика: проверим до&nbsp;начала работ.</p></details>
-          <details><summary>Чьи будут данные гостей?<svg aria-hidden="true"><use href="#i-plus" /></svg></summary><p>Ваши. У&nbsp;каждого клиента отдельная копия системы со&nbsp;своей базой данных, с&nbsp;другими ресторанами она не&nbsp;пересекается.</p></details>
-          <details><summary>Обязательно ли иметь iiko или&nbsp;МойСклад?<svg aria-hidden="true"><use href="#i-plus" /></svg></summary><p>Нет. Меню можно вести в&nbsp;панели, и&nbsp;заказы обрабатывать там же. С&nbsp;кассой удобнее: меню и&nbsp;статусы обновляются сами.</p></details>
-          <details><summary>Кому приходят деньги за&nbsp;заказы?<svg aria-hidden="true"><use href="#i-plus" /></svg></summary><p>Вам. Оплата идёт через ваш собственный магазин в&nbsp;ЮKassa.</p></details>
+          <details><summary>У&nbsp;нас уже есть приложение. Гости потеряются?<svg aria-hidden="true"><use href="#i-plus" /></svg></summary><p>Нет. Если нынешний поставщик передаст вам приложение в&nbsp;магазинах (код не&nbsp;нужен), сохранятся оценки, отзывы и&nbsp;установки: гости просто получат обновление. Если не&nbsp;передаст, выпустим новое приложение, а&nbsp;базу гостей всё равно перенесём.</p></details>
+          <details><summary>Чьи будут данные гостей?<svg aria-hidden="true"><use href="#i-plus" /></svg></summary><p>Ваши. У&nbsp;каждого клиента отдельная копия системы со&nbsp;своей базой данных.</p></details>
+          <details><summary>Обязательно ли подключать кассу?<svg aria-hidden="true"><use href="#i-plus" /></svg></summary><p>Нет. Меню можно вести в&nbsp;панели, и&nbsp;заказы обрабатывать там же. С&nbsp;кассой удобнее: меню и&nbsp;статусы обновляются сами.</p></details>
           <details><summary>Можно добавить то, чего здесь нет?<svg aria-hidden="true"><use href="#i-plus" /></svg></summary><p>Да. Платформу делаем мы сами, поэтому можем дописать модуль под ваши процессы.</p></details>
         </div>
       </div>
