@@ -9,6 +9,7 @@ GitHub Pages still publishes the same files at https://govzalabs.github.io.
 | --- | --- |
 | `index.html` | Home page |
 | `azkar/` | Azkar product page |
+| `restaurants/` | Landing page of the white-label ordering platform for restaurants, with its own CSS, script and images |
 | `info/` | Each app's support page, privacy policy and terms; see below |
 | `404.html` | Not-found page |
 | `assets/css/site.css` | All styles; colour and type tokens for light and dark themes at the top |
