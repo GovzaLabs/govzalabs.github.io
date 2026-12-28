@@ -44,7 +44,6 @@
 .r-colors { display: flex; justify-content: space-between; gap: 6px; }
 .r-colors button { width: 44px; height: 44px; border: 4px solid var(--paper); border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px var(--line); }
 .r-colors button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ink); }
-.r-note { margin: 0; text-align: center; font-size: 0.82rem; color: var(--muted); }
 
 /* ---------- Screens ---------- */
 
