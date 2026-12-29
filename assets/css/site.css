@@ -2442,7 +2442,7 @@ a.case-core:hover .case-arrow {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 20px;
+  margin-top: clamp(28px, 4vw, 44px);
   padding-top: 20px;
   border-top: 1px solid var(--line);
   font: 500 0.78rem/1 var(--font-mono);
@@ -2450,10 +2450,44 @@ a.case-core:hover .case-arrow {
 }
 
 .footer-legal {
-  margin: 16px 0 0;
-  font: 500 0.78rem/1.6 var(--font-mono);
+  display: grid;
+  gap: 24px;
+  margin: clamp(28px, 4vw, 44px) 0 0;
+  font: 400 0.9rem/1.5 var(--font-text);
   font-style: normal;
+  color: var(--ink-2);
+}
+
+.footer-legal p {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin: 0;
+}
+
+.footer-legal b {
+  margin-bottom: 6px;
+  font: 500 0.75rem/1.2 var(--font-mono);
   color: var(--muted);
+}
+
+@media (min-width: 720px) {
+  .footer-legal {
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+  }
+}
+
+/* Same columns as .footer-top, so the addresses line up with the links above */
+@media (min-width: 1000px) {
+  .site-footer .footer-legal {
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  }
+
+  .site-footer .footer-legal p:last-child {
+    grid-column: 3 / -1;
+  }
 }
 
 .footer-legal a {
@@ -2936,8 +2970,8 @@ a.case-core:hover .case-arrow {
 
 .doc-footer .footer-legal {
   max-width: 720px;
-  margin-inline: auto;
-  padding-top: 20px;
+  margin: 0 auto;
+  padding-top: 28px;
   border-top: 1px solid var(--line);
 }
 
