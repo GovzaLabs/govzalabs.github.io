@@ -10,10 +10,12 @@ GitHub Pages still publishes the same files at https://govzalabs.github.io.
 | `index.html` | Home page |
 | `azkar/` | Azkar product page |
 | `restaurants/` | Landing page of the white-label ordering platform for restaurants, with its own CSS, script and images |
+| `ai-assistant/` | Landing page of the AI assistant, with a scripted chat demo; also uses `restaurants/restaurants.css` for the shared parts |
 | `info/` | Each app's support page, privacy policy and terms; see below |
 | `404.html` | Not-found page |
 | `assets/css/site.css` | All styles; colour and type tokens for light and dark themes at the top |
-| `assets/js/site.js` | Theme toggle, header, mobile menu, scroll reveals, project previews |
+| `assets/js/site.js` | Theme toggle, header and its drop-down menus, mobile menu, scroll reveals, project previews |
+| `assets/js/builder.js`, `assets/css/builder.css` | The platform constructor on `/`, `/restaurants/` and `/ai-assistant/`: the same parts in each page's HTML, with a different set switched on |
 | `assets/js/analytics.js` | Firebase Analytics (link and store clicks) |
 | `assets/img/` | App icons, project screenshots, share image |
 | `deploy/` | The nginx container that serves the site on the VPS |

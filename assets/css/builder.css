@@ -1,0 +1,61 @@
+/* The platform constructor: parts on the left, the staff panel they add up to on the right.
+   Used by /, /restaurants/ and /ai-assistant/. Tokens come from site.css. */
+
+.builder { display: grid; gap: 28px; align-items: start; }
+.b-form { display: grid; gap: 28px; min-width: 0; }
+.b-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.b-form legend { margin-bottom: 12px; padding: 0; font: 700 1.2rem/1.2 var(--font-display); letter-spacing: -0.02em; }
+.b-form legend small { margin-left: 8px; font: 400 0.89rem/1.2 var(--font-text); letter-spacing: 0; color: var(--muted); }
+.is-refused legend small { color: var(--accent-text); font-weight: 600; }
+.is-refused input[data-last] + span i { animation: b-no 0.35s ease-in-out; }
+@keyframes b-no { 25% { transform: translateX(-4px); } 60% { transform: translateX(3px); } }
+.b-base { display: flex; align-items: center; gap: 14px; margin: 0; padding: 16px 18px; border-radius: 20px; background: var(--chip-bg); font-size: 0.93rem; line-height: 1.4; color: var(--ink-2); }
+.b-base svg { flex: none; width: 24px; height: 24px; color: var(--accent-text); }
+.b-base b { display: block; font-size: 1.04rem; font-weight: 600; color: var(--ink); }
+
+.b-parts { display: grid; gap: 10px; }
+.b-part { position: relative; display: block; cursor: pointer; }
+.b-part input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.b-part > span { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 13px; height: 100%; padding: 13px 16px; border-radius: 18px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: 0.89rem; line-height: 1.35; color: var(--muted); transition: background-color 0.2s, box-shadow 0.2s; }
+.b-part b { display: block; font-size: 1.02rem; font-weight: 600; color: var(--ink); }
+.b-part svg { width: 24px; height: 24px; color: var(--ink-2); transition: color 0.2s; }
+.b-part i { position: relative; width: 40px; height: 24px; border-radius: 99px; background: var(--line-strong); transition: background-color 0.2s; }
+.b-part i::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #FFF; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); transition: transform 0.3s var(--ease-out); }
+.b-part input:checked + span { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.b-part input:checked + span svg { color: var(--accent-text); }
+.b-part input:checked + span i { background: var(--accent); }
+.b-part input:checked + span i::after { transform: translateX(16px); }
+.b-part input[data-last], .b-part input[data-last] + span { cursor: default; }
+.b-part input[data-last] + span i { opacity: 0.5; }
+.b-part input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.b-side { min-width: 0; }
+.b-panel { padding: 16px 18px 20px; border-radius: 28px; background: var(--surface); box-shadow: 0 0 0 1px var(--line-2), var(--shadow-md); }
+.b-bar { display: flex; gap: 6px; margin: 0 0 16px; }
+.b-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.b-panel h3 { margin: 0 0 12px; font: 700 1.35rem/1.2 var(--font-display); letter-spacing: -0.03em; }
+.b-panel ul { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.b-panel li { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 11px 12px; border-radius: 14px; background: var(--chip-bg); font-size: 0.95rem; font-weight: 600; }
+.b-panel li[hidden] { display: none; }
+.b-panel li svg { flex: none; width: 20px; height: 20px; color: var(--muted); }
+.b-panel .b-added { background: color-mix(in srgb, var(--accent) 13%, var(--surface)); animation: b-in 0.35s var(--ease-out) both; }
+.b-panel .b-added svg { color: var(--accent-text); }
+.b-count { margin: 16px 0 12px; font-size: 0.93rem; color: var(--ink-2); }
+@keyframes b-in { from { opacity: 0; transform: scale(0.94); } }
+
+.b-part em { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.b-part em img { width: 22px; height: 22px; object-fit: contain; }
+@media (min-width: 560px) {
+  .b-part--wide { grid-column: 1 / -1; }
+  .b-part--wide > span > span { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px; }
+  .b-part--wide b { grid-column: 1; }
+  .b-part--wide em { grid-area: 1 / 2 / span 2; margin: 0 6px 0 0; }
+}
+@media (min-width: 560px) { .b-parts { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) {
+  .builder { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 44px; }
+  .b-side { position: sticky; top: 96px; }
+  /* Room for every part, so the button does not move while parts are switched */
+  .b-panel ul { min-height: 424px; grid-auto-rows: min-content; }
+}
+@media (prefers-reduced-motion: reduce) { .b-panel .b-added, .is-refused input[data-last] + span i { animation: none; } }

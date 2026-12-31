@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Govza ИИ-ассистент для бизнеса | Govza Labs</title>
+  <meta name="description" content="Делаем ИИ-ассистентов под ключ: ответы на вопросы, запись, заказы и оплата в WhatsApp, Telegram, MAX, VK и на сайте. Сложные вопросы ассистент передаёт вашей команде.">
+  <link rel="canonical" href="https://govzalabs.ru/ai-assistant/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Govza Labs">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://govzalabs.ru/ai-assistant/">
+  <meta property="og:title" content="Govza ИИ-ассистент: сам отвечает вашим клиентам">
+  <meta property="og:description" content="Вопросы, запись, заказы и оплата в WhatsApp, Telegram, MAX, VK и на сайте.">
+  <meta property="og:image" content="https://govzalabs.ru/assets/img/og.jpg?v=3">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#F2F0EB" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E0E0D" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var theme = localStorage.getItem('theme');
+        if (theme === 'dark' || theme === 'light') root.dataset.theme = theme;
+      } catch (e) {}
+      setTimeout(function () {
+        if (!window.glReady) root.classList.add('no-reveal');
+      }, 3000);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400..700&family=Wix+Madefor+Display:wght@500..800&display=swap">
+  <link rel="stylesheet" href="/assets/css/site.css?v=9">
+  <link rel="stylesheet" href="/restaurants/restaurants.css?v=4">
+  <link rel="stylesheet" href="/ai-assistant/assistant.css?v=18">
+  <link rel="stylesheet" href="/assets/css/builder.css?v=2">
+
+  <script defer src="/assets/js/site.js?v=2"></script>
+  <script defer src="/assets/js/builder.js?v=2"></script>
+  <script defer src="/ai-assistant/assistant.js?v=14"></script>
+  <script type="module" async src="/assets/js/analytics.js"></script>
+</head>
+
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-mark" viewBox="0 0 64 64">
+      <path d="M32 0C6.4 0 0 6.4 0 32s6.4 32 32 32 32-6.4 32-32S57.6 0 32 0Z" fill="var(--mark-bg)" />
+      <path d="M44 23.5A14.5 14.5 0 1 0 46.5 34H33" fill="none" stroke="var(--mark-fg)" stroke-width="8" />
+      <circle cx="50" cy="14" r="6" fill="#FF5B14" />
+    </symbol>
+    <symbol id="i-arrow-ur" viewBox="0 0 24 24">
+      <path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24">
+      <path d="M4.5 12h15M13.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="m12 2.8 2.83 5.73 6.32.92-4.57 4.46 1.08 6.3L12 17.24l-5.66 2.97 1.08-6.3-4.57-4.46 6.32-.92Z" fill="currentColor" />
+    </symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6" />
+      <path d="M12 3.75a8.25 8.25 0 0 1 0 16.5Z" fill="currentColor" />
+    </symbol>
+    <symbol id="i-telegram" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+    </symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+    </symbol>
+    <!-- Business avatars: Lucide (ISC), the tooth from Tabler Icons (MIT) -->
+    <symbol id="i-tooth" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5C10.926 4.914 9.417 4 8 4 5.9 4 4 5.247 4 9c0 4.899 1.056 8.41 2.671 10.537.573.756 1.97.521 2.567-.236.398-.505.819-1.439 1.262-2.801.292-.771.892-1.504 1.5-1.5.602 0 1.21.737 1.5 1.5.443 1.362.864 2.295 1.262 2.8.597.759 2 .993 2.567.237C18.944 17.41 20 13.9 20 9c0-3.74-1.908-5-4-5-1.423 0-2.92.911-4 1.5Z" /></g>
+    </symbol>
+    <symbol id="i-flower" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1" /><circle cx="12" cy="8" r="2" /><path d="M12 10v12M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5ZM12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z" /></g>
+    </symbol>
+    <symbol id="i-language" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6" /></g>
+    </symbol>
+    <symbol id="i-bike" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5" /><circle cx="5.5" cy="17.5" r="3.5" /><circle cx="15" cy="5" r="1" /><path d="M12 17.5V14l-3-3 4-3 2 3h2" /></g>
+    </symbol>
+    <symbol id="i-car" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2M9 17h6" /><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /></g>
+    </symbol>
+    <symbol id="i-spray" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h.01M7 5h.01M11 7h.01M3 7h.01M7 9h.01M3 11h.01" /><rect x="15" y="5" width="4" height="4" /><path d="m19 9 2 2v10c0 .6-.4 1-1 1h-6c-.6 0-1-.4-1-1V11l2-2M13 14l8-2M13 19l8-2" /></g>
+    </symbol>
+    <!-- Character choices: own portraits, the rest from Lucide (ISC) -->
+    <symbol id="i-alina" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.500 15.500V9.300a5.500 5.500 0 0 1 11 0v6.200M8.300 9.600c2.300-.100 4.100-1.200 5-3 .500 1.500 1.300 2.500 2.500 3" /><path d="M8.300 9.600v1a3.750 3.750 0 0 0 7.500 0v-1M4.500 21.500c.800-2.900 3.900-4.500 7.500-4.500s6.700 1.600 7.500 4.500" /></g>
+    </symbol>
+    <symbol id="i-adam" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8.200 10.300V7.900C8.200 5.200 9.900 3 12.300 3c2.200 0 3.500 1.600 3.500 4v3.300M8.200 8.300c2.600.300 4.700-.200 6-1.700.400.800.900 1.300 1.600 1.700" /><path d="M8.200 9.800v1a3.800 3.800 0 0 0 7.600 0v-1M4 21.500c.800-3.300 4-5 8-5s7.200 1.700 8 5" /></g>
+    </symbol>
+    <symbol id="i-warm" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></g>
+    </symbol>
+    <symbol id="i-care" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16" /><path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95" /><path d="m2 15 6 6" /><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91" /></g>
+    </symbol>
+    <symbol id="i-serious" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12h.01" /><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" /><path d="M22 13a18.15 18.15 0 0 1-20 0" /><rect width="20" height="14" x="2" y="6" rx="2" /></g>
+    </symbol>
+    <symbol id="i-mirror" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></g>
+    </symbol>
+    <symbol id="i-casual" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10V9" /><path d="M16.472 15a6 6 0 0 1-8.943 0" /><path d="M9 10V9" /><circle cx="12" cy="12" r="10" /></g>
+    </symbol>
+    <symbol id="i-polite" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3" /><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /><path d="m21 3 1 11h-2" /><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /><path d="M3 4h8" /></g>
+    </symbol>
+    <symbol id="i-robot" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" /><path d="M9 13v2" /></g>
+    </symbol>
+    <symbol id="i-staff" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 19a4 4 0 0 0-8 0" /><path d="M16 10h2" /><path d="M16 14h2" /><circle cx="9" cy="12" r="3" /><rect x="2" y="5" width="20" height="14" rx="2" /></g>
+    </symbol>
+    <symbol id="i-sitechat" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></g>
+    </symbol>
+    <symbol id="i-openai" viewBox="0 0 24 24"><path fill="currentColor" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" /></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24">
+      <path d="M5 12a7 7 0 1 0 2.4-5.3M5 4.5V8.5h4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5.5 12.5 4.25 4.25L18.5 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="i-arrow-d" viewBox="0 0 24 24">
+      <path d="M12 4.5v15M6 13.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <!-- The platform's parts and the menus: Lucide (ISC) -->
+    <symbol id="p-app" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /><path d="M12 18h.01" /></g>
+    </symbol>
+    <symbol id="p-site" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></g>
+    </symbol>
+    <symbol id="p-assistant" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /><path d="M8 12h.01" /><path d="M12 12h.01" /><path d="M16 12h.01" /></g>
+    </symbol>
+    <symbol id="p-pay" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2" /><line x1="2" x2="22" y1="10" y2="10" /><path d="M6 14h2" /></g>
+    </symbol>
+    <symbol id="p-bonus" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14" /><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /><rect x="3" y="7" width="18" height="4" rx="1" /></g>
+    </symbol>
+    <symbol id="p-push" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" /><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" /><path d="M8 6v8" /></g>
+    </symbol>
+    <symbol id="p-reviews" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></g>
+    </symbol>
+    <symbol id="p-pos" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 16H8" /><path d="M14 8H8" /><path d="M16 12H8" /><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></g>
+    </symbol>
+    <symbol id="p-stock" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><polyline points="3.29 7 12 12 20.71 7" /><path d="m7.5 4.27 9 5.15" /></g>
+    </symbol>
+    <symbol id="p-crm" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2v2" /><path d="M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2" /><path d="M8 2v2" /><circle cx="12" cy="10" r="3" /><rect x="3" y="3" width="18" height="18" rx="2" /></g>
+    </symbol>
+    <symbol id="p-api" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6" /><path d="m8 6-6 6 6 6" /></g>
+    </symbol>
+    <symbol id="p-orders" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" /></g>
+    </symbol>
+    <symbol id="p-catalog" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></g>
+    </symbol>
+    <symbol id="p-clients" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></g>
+    </symbol>
+    <symbol id="p-staff" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 19a4 4 0 0 0-8 0" /><path d="M16 10h2" /><path d="M16 14h2" /><circle cx="9" cy="12" r="3" /><rect x="2" y="5" width="20" height="14" rx="2" /></g>
+    </symbol>
+    <symbol id="p-server" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /><rect width="20" height="8" x="2" y="14" rx="2" ry="2" /><line x1="6" x2="6.01" y1="6" y2="6" /><line x1="6" x2="6.01" y1="18" y2="18" /></g>
+    </symbol>
+    <symbol id="p-design" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></g>
+    </symbol>
+    <symbol id="p-store" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" /><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" /><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" /></g>
+    </symbol>
+    <symbol id="p-booking" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="m9 15 2 2 4-4" /></g>
+    </symbol>
+    <symbol id="p-truck" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></g>
+    </symbol>
+    <symbol id="p-food" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /><path d="M7 2v20" /><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7" /></g>
+    </symbol>
+    <symbol id="p-down" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></g>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header" data-header>
+    <div class="nav-shell">
+      <a class="brand" href="/" aria-label="Govza Labs — на главную">
+        <svg class="brand-mark" aria-hidden="true"><use href="#i-mark" /></svg>
+        <span class="brand-name">Govza Labs</span>
+      </a>
+
+      <nav class="nav" aria-label="Разделы">
+        <div class="nav-drop" data-drop>
+          <button type="button" aria-expanded="false" aria-controls="drop-services">Сервисы<svg aria-hidden="true"><use href="#p-down" /></svg></button>
+          <div class="drop drop--wide" id="drop-services">
+            <div>
+              <p>Платформа</p>
+              <a href="/#services"><span class="drop-icon drop-icon--blue"><svg aria-hidden="true"><use href="#p-app" /></svg></span><span><b>Приложения</b>Для&nbsp;iPhone, Android и&nbsp;веб</span></a>
+              <a href="/ai-assistant/"><span class="drop-icon drop-icon--violet"><svg aria-hidden="true"><use href="#p-assistant" /></svg></span><span><b>ИИ-ассистент</b>Telegram, WhatsApp, MAX, VK</span></a>
+            </div>
+            <div>
+              <p>Разработка на&nbsp;заказ</p>
+              <a href="/#custom"><span class="drop-icon drop-icon--orange"><svg aria-hidden="true"><use href="#p-app" /></svg></span><span><b>Мобильные приложения</b>Swift, Kotlin, Flutter</span></a>
+              <a href="/#custom"><span class="drop-icon drop-icon--teal"><svg aria-hidden="true"><use href="#p-site" /></svg></span><span><b>Сайты и&nbsp;веб-сервисы</b>И&nbsp;личные кабинеты</span></a>
+              <a href="/#custom"><span class="drop-icon drop-icon--indigo"><svg aria-hidden="true"><use href="#p-server" /></svg></span><span><b>Сервер и&nbsp;интеграции</b>Бэкенд и&nbsp;админ-панели</span></a>
+              <a href="/#custom"><span class="drop-icon drop-icon--pink"><svg aria-hidden="true"><use href="#p-design" /></svg></span><span><b>Дизайн</b>Интерфейсы и&nbsp;логотипы</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-drop" data-drop>
+          <button type="button" aria-expanded="false" aria-controls="drop-solutions">Решения<svg aria-hidden="true"><use href="#p-down" /></svg></button>
+          <div class="drop" id="drop-solutions">
+            <div>
+              <a href="/restaurants/"><span class="drop-icon drop-icon--orange"><svg aria-hidden="true"><use href="#p-food" /></svg></span><span><b>Кафе и&nbsp;ресторанам</b>Своя доставка, бонусы, iiko</span></a>
+              <a href="/ai-assistant/"><span class="drop-icon drop-icon--green"><svg aria-hidden="true"><use href="#p-store" /></svg></span><span><b>Магазинам</b>Заказы из&nbsp;чатов, МойСклад</span></a>
+              <a href="/ai-assistant/"><span class="drop-icon drop-icon--blue"><svg aria-hidden="true"><use href="#p-booking" /></svg></span><span><b>Клиникам и&nbsp;мастерским</b>Запись и&nbsp;ответы в&nbsp;чатах</span></a>
+              <a href="https://govza.app/platform" target="_blank" rel="noopener"><span class="drop-icon drop-icon--violet"><svg aria-hidden="true"><use href="#p-truck" /></svg></span><span><b>Службам доставки</b>Приложение и&nbsp;диспетчерская</span></a>
+            </div>
+          </div>
+        </div>
+        <a href="#features" data-nav="features">Возможности</a>
+        <a href="#parts" data-nav="parts">Состав</a>
+        <a href="#faq" data-nav="faq">Вопросы</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Тёмная тема" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#i-theme" /></svg>
+        </button>
+        <a class="btn btn--accent btn--sm nav-cta" href="https://t.me/avoc0der" target="_blank" rel="noopener">
+          Обсудить проект
+          <span class="btn-icon"><svg aria-hidden="true"><use href="#i-arrow-ur" /></svg></span>
+        </a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu">
+          <span class="menu-toggle-lines" aria-hidden="true"><i></i><i></i></span>
+          <span class="sr-only">Меню</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu" id="site-menu" data-menu hidden>
+    <nav class="menu-nav" aria-label="Меню">
+      <a href="#features" style="--d: 0"><span>01</span>Возможности</a>
+      <a href="#parts" style="--d: 1"><span>02</span>Состав</a>
+      <a href="#launch" style="--d: 2"><span>03</span>Запуск</a>
+      <a href="#faq" style="--d: 3"><span>04</span>Вопросы</a>
+      <a href="/#services" style="--d: 4"><span>05</span>Все сервисы</a>
+      <a href="/#solutions" style="--d: 5"><span>06</span>Другие решения</a>
+    </nav>
+    <div class="menu-foot" style="--d: 6">
+      <a class="btn btn--accent btn--block" href="https://t.me/avoc0der" target="_blank" rel="noopener">
+        <svg class="btn-glyph" aria-hidden="true"><use href="#i-telegram" /></svg>
+        Написать в Telegram
+      </a>
+      <a class="btn btn--ghost btn--block" href="https://wa.me/79286404000" target="_blank" rel="noopener">
+        <svg class="btn-glyph" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero r-hero" aria-labelledby="page-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow hero-in" style="--d: 0"><span class="live-dot" aria-hidden="true"></span>Govza ИИ-ассистент</p>
+          <h1 class="display hero-in" id="page-title" style="--d: 0">ИИ-ассистент, который сам отвечает вашим клиентам</h1>
+          <p class="lead hero-in" style="--d: 1">Делаем ассистента под ваш бренд для&nbsp;WhatsApp, Telegram, MAX, VK и&nbsp;сайта. Он отвечает на&nbsp;вопросы, записывает и&nbsp;принимает оплату, а&nbsp;сложное передаёт вашей команде.</p>
+          <div class="hero-actions hero-in" style="--d: 2">
+            <a class="btn btn--accent btn--lg" href="https://t.me/avoc0der" target="_blank" rel="noopener"><svg class="btn-glyph" aria-hidden="true"><use href="#i-telegram" /></svg>Обсудить ассистента</a>
+            <a class="btn btn--ghost btn--lg" href="#parts">Собрать свой набор<span class="btn-icon"><svg aria-hidden="true"><use href="#i-arrow-d" /></svg></span></a>
+          </div>
+        </div>
+
+        <div class="r-demo" data-demo data-branded>
+          <fieldset class="r-switch">
+            <legend class="sr-only">Бизнес в&nbsp;примере</legend>
+            <div class="r-tabs">
+              <label><input type="radio" name="brand" value="desserts" checked><span>Десерты</span></label>
+              <label><input type="radio" name="brand" value="own"><span>Ваш бренд</span></label>
+            </div>
+            <div class="r-own" data-own hidden>
+              <input type="text" data-own-name maxlength="24" autocomplete="off" placeholder="Название компании" aria-label="Название компании">
+              <div class="r-colors" role="group" aria-label="Цвет бренда">
+                <button type="button" data-color="#7A3FF2" style="--c: #7A3FF2" aria-label="Фиолетовый" aria-pressed="true"></button>
+                <button type="button" data-color="#D6284B" style="--c: #D6284B" aria-label="Красный" aria-pressed="false"></button>
+                <button type="button" data-color="#0B6BCB" style="--c: #0B6BCB" aria-label="Синий" aria-pressed="false"></button>
+                <button type="button" data-color="#0E8A6A" style="--c: #0E8A6A" aria-label="Зелёный" aria-pressed="false"></button>
+                <button type="button" data-color="#F2B705" style="--c: #F2B705" aria-label="Жёлтый" aria-pressed="false"></button>
+                <button type="button" data-color="#1C1B19" style="--c: #1C1B19" aria-label="Чёрный" aria-pressed="false"></button>
+              </div>
+            </div>
+          </fieldset>
+          <div class="phone-stage">
+            <div class="phone">
+              <div class="phone-screen">
+                <div class="hs-status" aria-hidden="true">
+                  <span class="hs-time">14:20</span>
+                  <span class="hs-island"></span>
+                  <span class="hs-indicators">
+                    <svg viewBox="0 0 17 11" class="hs-signal"><rect x="0" y="7" width="3" height="4" rx="1" /><rect x="4.5" y="5" width="3" height="6" rx="1" /><rect x="9" y="2.5" width="3" height="8.5" rx="1" /><rect x="13.5" y="0" width="3" height="11" rx="1" /></svg>
+                    <svg viewBox="0 0 16 11" class="hs-wifi"><path d="M1.5 4.2a9.4 9.4 0 0 1 13 0M4.1 6.9a5.7 5.7 0 0 1 7.8 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /><circle cx="8" cy="9.4" r="1.5" /></svg>
+                    <svg viewBox="0 0 27 12" class="hs-battery"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45" /><rect x="2" y="2" width="17" height="8" rx="1.8" /><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2S25.8 4.3 25 4Z" opacity=".5" /></svg>
+                  </span>
+                </div>
+                <div class="c-app">
+                  <div class="r-top"><span class="r-mark" data-mark aria-hidden="true"></span><span><b data-name>Ложка мёда</b><small data-role>WhatsApp · ИИ-ассистент</small></span><button class="c-restart" type="button" data-restart aria-label="Начать разговор сначала"><svg aria-hidden="true"><use href="#i-restart" /></svg></button></div>
+                  <div class="c-log" data-log role="log" aria-label="Разговор с&nbsp;ассистентом" tabindex="0"></div>
+                  <div class="c-options" data-options role="group" aria-label="Ваш ответ"></div>
+                  <div class="c-sheet" data-sheet role="dialog" aria-label="Оплата заказа" hidden>
+                    <div class="c-paper">
+                      <p class="c-to"><span data-name>Ложка мёда</span><button type="button" data-sheet-close aria-label="Закрыть оплату"><svg aria-hidden="true"><use href="#i-plus" /></svg></button></p>
+                      <strong data-amount></strong>
+                      <fieldset class="c-ways"><legend class="sr-only">Способ оплаты</legend><label>СБП<input type="radio" name="pay" value="СБП" checked></label><label>Банковская карта<input type="radio" name="pay" value="карта"></label></fieldset>
+                      <button class="c-pay" type="button" data-pay>Оплатить</button>
+                      <small>Это пример, деньги не&nbsp;спишутся.</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOBS -->
+    <section class="section section--alt" id="jobs" aria-labelledby="jobs-title">
+      <div class="container">
+        <div class="gallery-head">
+          <div>
+            <p class="section-label" data-reveal><span>01</span>Для клиента</p>
+            <h2 class="h2" id="jobs-title" data-reveal style="--d: 1">Что&nbsp;поручить ассистенту</h2>
+          </div>
+          <div class="gallery-nav">
+            <button type="button" data-gallery-prev aria-label="Предыдущие примеры"><svg aria-hidden="true"><use href="#i-arrow-r" /></svg></button>
+            <button type="button" data-gallery-next aria-label="Следующие примеры"><svg aria-hidden="true"><use href="#i-arrow-r" /></svg></button>
+          </div>
+        </div>
+      </div>
+      <ul class="gallery r-gallery c-gallery" data-gallery tabindex="0" aria-label="Примеры диалогов">
+        <li><div class="c-job" style="--b: #0B6BCB; --on-b: #FFF; --b-bg: #EDF3F9"><p class="c-who"><i aria-hidden="true"><svg><use href="#i-tooth" /></svg></i>Стоматология</p><p class="c-msg c-msg--me">Болит зуб, можно сегодня?</p><p class="c-msg">Да, врач свободен в&nbsp;16:20 и&nbsp;в&nbsp;19:00.</p><div class="c-pick"><span class="is-on">16:20</span><span>19:00</span></div><p class="c-msg">Записал вас на&nbsp;16:20.</p></div><h3>Запись</h3></li>
+        <li><div class="c-job" style="--b: #A4502E; --on-b: #FFF; --b-bg: #F8F0E8"><p class="c-who"><i aria-hidden="true"><svg><use href="#i-flower" /></svg></i>Цветочный магазин</p><p class="c-msg c-msg--me">Нужен букет на&nbsp;субботу, до&nbsp;4&nbsp;000&nbsp;₽</p><p class="c-msg">Есть букет из&nbsp;роз и&nbsp;эустомы, 3&nbsp;600&nbsp;₽. Добавить открытку?</p><div class="c-pick"><span class="is-on">Добавить</span><span>Без&nbsp;открытки</span></div></div><h3>Заказ</h3></li>
+        <li><div class="c-job" style="--b: #6A3FC8; --on-b: #FFF; --b-bg: #F3F0FA"><p class="c-who"><i aria-hidden="true"><svg><use href="#i-language" /></svg></i>Языковая школа</p><p class="c-msg c-msg--me">Если пропущу урок, он сгорит?</p><p class="c-msg">Нет, если предупредить за&nbsp;8&nbsp;часов. Урок можно перенести в&nbsp;течение месяца.</p><p class="c-msg c-msg--me">А&nbsp;если заболею утром?</p><p class="c-msg">Тогда нужна справка. Позвать администратора?</p></div><h3>Ответы на&nbsp;вопросы</h3></li>
+        <li><div class="c-job" style="--b: #1C1B19; --on-b: #FFF; --b-bg: #F1F0EC"><p class="c-who"><i aria-hidden="true"><svg><use href="#i-bike" /></svg></i>Веломастерская</p><p class="c-msg">Велосипед готов. Заменили цепь и&nbsp;тормозные колодки, к&nbsp;оплате 2&nbsp;850&nbsp;₽.</p><div class="c-pick"><span class="is-on">Оплатить по&nbsp;СБП</span><span>Картой</span></div><p class="c-msg">Оплата прошла. Ждём вас до&nbsp;20:00.</p></div><h3>Оплата</h3></li>
+        <li><div class="c-job" style="--b: #B3261E; --on-b: #FFF; --b-bg: #F9EFED"><p class="c-who"><i aria-hidden="true"><svg><use href="#i-car" /></svg></i>Автосервис</p><p class="c-msg">Завтра в&nbsp;10:00 ждём вас на&nbsp;замену масла. Всё в&nbsp;силе?</p><div class="c-pick"><span class="is-on">Приеду</span><span>Перенести</span></div><p class="c-msg c-msg--me">Приеду</p><p class="c-msg">Отлично. Въезд со&nbsp;двора, ворота&nbsp;3.</p></div><h3>Напоминание</h3></li>
+        <li><div class="c-job" style="--b: #0E7A60; --on-b: #FFF; --b-bg: #EBF4F0"><p class="c-who"><i aria-hidden="true"><svg><use href="#i-spray" /></svg></i>Клининг</p><p class="c-msg">Мы закончили уборку. Как&nbsp;всё прошло?</p><div class="c-pick"><span class="is-on">Хорошо</span><span>Есть замечания</span></div><p class="c-msg c-msg--me">Хорошо, спасибо!</p><p class="c-msg">И&nbsp;вам спасибо! Повторить через две недели?</p></div><h3>Отзыв</h3></li>
+      </ul>
+    </section>
+
+    <!-- CHARACTER -->
+    <section class="section" id="character" aria-labelledby="character-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-label" data-reveal><span>02</span>Характер</p>
+          <h2 class="h2" id="character-title" data-reveal style="--d: 1">Говорит так, как&nbsp;вам нужно</h2>
+          <p class="section-lead" data-reveal style="--d: 2">Выберите, кто отвечает клиентам и&nbsp;каким тоном. Диалог поменяется сразу.</p>
+        </header>
+        <div class="c-persona">
+          <form class="c-form" data-persona data-reveal>
+            <fieldset><legend>Кто отвечает</legend><div class="c-choice"><label><input type="radio" name="who" value="f" checked><span><svg aria-hidden="true"><use href="#i-alina" /></svg><span><b>Алина</b>Женщина: «я&nbsp;подобрала»</span></span></label><label><input type="radio" name="who" value="m"><span><svg aria-hidden="true"><use href="#i-adam" /></svg><span><b>Адам</b>Мужчина: «я&nbsp;подобрал»</span></span></label></div></fieldset>
+            <fieldset><legend>Каким тоном</legend><div class="c-choice"><label><input type="radio" name="tone" value="warm" checked><span><svg aria-hidden="true"><use href="#i-warm" /></svg><span><b>Тёплый</b>Радуется и&nbsp;сочувствует</span></span></label><label><input type="radio" name="tone" value="helpful"><span><svg aria-hidden="true"><use href="#i-care" /></svg><span><b>Заботливый</b>Сам подсказывает важное</span></span></label><label><input type="radio" name="tone" value="serious"><span><svg aria-hidden="true"><use href="#i-serious" /></svg><span><b>Серьёзный</b>Коротко и&nbsp;по&nbsp;делу</span></span></label><label><input type="radio" name="tone" value="mirror"><span><svg aria-hidden="true"><use href="#i-mirror" /></svg><span><b>Как клиент</b>Подхватывает его манеру</span></span></label></div>
+              <fieldset data-style hidden><legend>Клиент пишет</legend><div class="c-choice"><label><input type="radio" name="style" value="casual" checked><span><svg aria-hidden="true"><use href="#i-casual" /></svg><span><b>Просто</b></span></span></label><label><input type="radio" name="style" value="polite"><span><svg aria-hidden="true"><use href="#i-polite" /></svg><span><b>Вежливо</b></span></span></label></div></fieldset></fieldset>
+            <fieldset><legend>Как представляется</legend><div class="c-choice"><label><input type="radio" name="says" value="bot" checked><span><svg aria-hidden="true"><use href="#i-robot" /></svg><span><b>ИИ-ассистентом</b>Сразу говорит, что&nbsp;он&nbsp;ИИ</span></span></label><label><input type="radio" name="says" value="human"><span><svg aria-hidden="true"><use href="#i-staff" /></svg><span><b>Сотрудником</b>Пишет от&nbsp;имени вашей команды</span></span></label></div></fieldset>
+          </form>
+          <div class="c-talk" data-reveal style="--d: 1">
+            <header><i data-persona-mark aria-hidden="true"><svg><use href="#i-alina" /></svg></i><span><b data-persona-name></b><small data-persona-role></small></span></header>
+            <div class="c-lines" data-persona-chat aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL -->
+    <section class="section section--alt" id="panel" aria-labelledby="panel-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-label" data-reveal><span>03</span>Для команды</p>
+          <h2 class="h2" id="panel-title" data-reveal style="--d: 1">Все диалоги перед глазами</h2>
+          <p class="section-lead" data-reveal style="--d: 2">Первый диалог в&nbsp;списке — ваш разговор с&nbsp;ассистентом в&nbsp;начале страницы. Его можно забрать у&nbsp;ассистента. Остальные имена и&nbsp;цифры условные.</p>
+        </header>
+        <div class="c-inbox" data-branded data-reveal>
+          <ul class="c-list" aria-label="Диалоги">
+            <li class="is-open"><b>Вы</b><small data-status>WhatsApp · ИИ-ассистент</small><span data-last></span></li>
+            <li><b>Марина</b><small>Telegram</small><span>Спасибо, до&nbsp;завтра!</span></li>
+            <li><b>Олег</b><small>MAX</small><span>Оплатил, проверьте, пожалуйста</span></li>
+            <li><b>Дарья</b><small>VK</small><span>А&nbsp;в&nbsp;воскресенье вы открыты?</span></li>
+          </ul>
+          <div class="c-thread"><div class="c-copy" data-copy tabindex="0" role="region" aria-label="Ваш разговор глазами команды"></div></div>
+          <div class="c-card">
+            <h3>Что узнал ассистент</h3>
+            <dl data-facts></dl>
+            <button class="btn btn--ghost btn--block" type="button" data-take>Забрать диалог</button>
+          </div>
+        </div>
+        <div class="r-bento">
+          <article class="r-cell" data-reveal>
+            <h3>Ответ всегда с&nbsp;источником</h3>
+            <p>Команда видит, откуда ИИ взял ответ, и&nbsp;может его поправить.</p>
+            <div class="r-pic c-answer"><p class="c-msg c-msg--me">Доставите за&nbsp;город?</p><p class="c-msg">Да, до&nbsp;30&nbsp;км, это 600&nbsp;₽.</p><small>Источник: «Условия доставки»</small></div>
+          </article>
+          <article class="r-cell" data-reveal style="--d: 1">
+            <h3>О&nbsp;чём спрашивают</h3>
+            <p>Видно частые темы и&nbsp;вопросы, на&nbsp;которые у&nbsp;ассистента не&nbsp;было ответа.</p>
+            <dl class="r-pic r-funnel c-topics"><div style="--w: 100%"><dt>Цены</dt><dd>420</dd></div><div style="--w: 74%"><dt>Доставка</dt><dd>310</dd></div><div style="--w: 43%"><dt>Состав</dt><dd>180</dd></div><div style="--w: 14%"><dt>Без&nbsp;ответа</dt><dd>60</dd></div></dl>
+          </article>
+          <article class="r-cell" data-reveal style="--d: 2">
+            <h3>Ассистент пишет первым</h3>
+            <p>Напоминает о&nbsp;заказе и&nbsp;возвращает тех, кто давно не&nbsp;заходил.</p>
+            <div class="r-pic"><div class="r-push"><b>Повторить медовик?</b>Год назад вы&nbsp;заказывали его ко&nbsp;дню рождения. Успеем к&nbsp;субботе.</div><ul class="chips"><li>Завтра доставка</li><li>Не&nbsp;оплатили</li><li>Давно не&nbsp;заказывали</li></ul></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-label" data-reveal><span>04</span>Возможности</p>
+          <h2 class="h2" id="features-title" data-reveal style="--d: 1">Что&nbsp;умеет ИИ-ассистент</h2>
+          <p class="section-lead" data-reveal style="--d: 2">Собираем из&nbsp;готовых частей и&nbsp;дописываем то, чего не&nbsp;хватает именно вам.</p>
+        </header>
+        <div class="r-group"><h3>Разговор</h3><ul><li><b>Кнопки и&nbsp;свободный текст</b>Клиент выбирает ответ или&nbsp;пишет своими словами.</li><li><b>Ответы по&nbsp;вашим материалам</b>Прайс, правила, описания товаров и&nbsp;услуг.</li><li><b>Передача человеку</b>По&nbsp;просьбе клиента или&nbsp;когда ассистент не&nbsp;знает ответа.</li><li><b>Голосовые сообщения</b>Ассистент расшифрует и&nbsp;ответит по&nbsp;сути.</li><li><b>Несколько языков</b>Отвечает на&nbsp;том, на&nbsp;котором написали.</li><li><b>Свой характер</b>Мужчина или&nbsp;женщина, тёплый или&nbsp;серьёзный тон.</li></ul></div>
+        <div class="r-group"><h3>Запись и продажи</h3><ul><li><b>Запись на&nbsp;время</b>Показывает свободные окна, переносит и&nbsp;отменяет.</li><li><b>Корзина из&nbsp;WhatsApp</b>Ассистент проверяет наличие, предлагает замену и&nbsp;принимает оплату.</li><li><b>Меню по&nbsp;времени</b>Завтраки до&nbsp;13:00, обеды по&nbsp;будням. Ассистент предложит замену.</li><li><b>Каталог и&nbsp;заказ</b>Подбор, корзина и&nbsp;оформление в&nbsp;чате.</li><li><b>Оплата по&nbsp;ссылке</b>Картой или&nbsp;по&nbsp;СБП, через ЮKassa или&nbsp;другой платёжный сервис.</li><li><b>Чеки в&nbsp;PDF</b>Ассистент читает чек и&nbsp;сверяет его с&nbsp;поступлением.</li><li><b>Статус заказа</b>Клиент спрашивает ассистента, а&nbsp;не&nbsp;менеджера.</li></ul></div>
+        <div class="r-group"><h3>Сообщения первыми</h3><ul><li><b>Напоминания</b>О&nbsp;записи, доставке и&nbsp;неоплаченном заказе.</li><li><b>Рассылки</b>Тем, кто уже писал ассистенту и&nbsp;согласился их&nbsp;получать.</li><li><b>Сбор отзывов</b>Сразу после визита или&nbsp;доставки.</li></ul></div>
+        <div class="r-group"><h3>Для команды</h3><ul><li><b>Все каналы в&nbsp;одном окне</b>Диалоги из&nbsp;мессенджеров и&nbsp;с&nbsp;сайта.</li><li><b>Уведомления</b>Ассистент зовёт сотрудника, когда нужен человек.</li><li><b>Роли и&nbsp;филиалы</b>Каждый видит только свои диалоги.</li><li><b>Правка ответов</b>Тексты и&nbsp;цены меняются в&nbsp;панели, без&nbsp;разработчика.</li></ul></div>
+        <div class="r-group"><h3>Чаты</h3><ul class="r-works c-works"><li><img src="/ai-assistant/img/whatsapp.svg" alt="" width="22" height="22" loading="lazy">WhatsApp</li><li><img src="/ai-assistant/img/telegram.svg" alt="" width="22" height="22" loading="lazy">Telegram</li><li><img src="/ai-assistant/img/max.webp" alt="" width="22" height="22" loading="lazy">MAX</li><li><img src="/ai-assistant/img/vk.svg" alt="" width="22" height="22" loading="lazy">VK</li><li><img src="/ai-assistant/img/bystrogram.svg?v=2" alt="" width="22" height="22" loading="lazy">Быстрограм</li><li><svg aria-hidden="true"><use href="#i-sitechat" /></svg>Чат на&nbsp;сайте</li></ul></div>
+        <div class="r-group"><h3>Интеграции</h3><div class="c-links"><section><h4>CRM, касса, запись и&nbsp;склад</h4><ul class="r-works c-works"><li><img src="/ai-assistant/img/bitrix24.svg" alt="" width="22" height="22" loading="lazy">Битрикс24</li><li><img src="/ai-assistant/img/amocrm.webp" alt="" width="22" height="22" loading="lazy">amoCRM</li><li><img src="/ai-assistant/img/iiko.webp" alt="" width="22" height="22" loading="lazy">iiko</li><li><img src="/ai-assistant/img/yclients.webp" alt="" width="22" height="22" loading="lazy">YCLIENTS</li><li><img src="/ai-assistant/img/moysklad.svg" alt="" width="22" height="22" loading="lazy">МойСклад</li></ul></section><section><h4>Оплата</h4><ul class="r-works c-works"><li><img src="/ai-assistant/img/yookassa.svg" alt="" width="22" height="22" loading="lazy">ЮKassa</li><li><img src="/ai-assistant/img/tbank.svg" alt="" width="22" height="22" loading="lazy">Т-Банк</li><li><img src="/ai-assistant/img/sber.svg" alt="" width="22" height="22" loading="lazy">Сбер</li><li><img src="/ai-assistant/img/sbp.svg" alt="" width="22" height="22" loading="lazy">СБП</li><li class="c-more">и&nbsp;другие</li></ul></section><section><h4>Модели ИИ</h4><ul class="r-works c-works"><li><img src="/ai-assistant/img/claude.svg" alt="" width="22" height="22" loading="lazy">Claude</li><li><svg aria-hidden="true"><use href="#i-openai" /></svg>ChatGPT</li><li><img src="/ai-assistant/img/gemini.svg" alt="" width="22" height="22" loading="lazy">Google Gemini</li></ul></section></div></div>
+      </div>
+    </section>
+
+    <!-- PARTS -->
+    <section class="section section--alt" id="parts" aria-labelledby="parts-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-label" data-reveal><span>05</span>Платформа</p>
+          <h2 class="h2" id="parts-title" data-reveal style="--d: 1">Берите только нужное</h2>
+          <p class="section-lead" data-reveal style="--d: 2">Начните с&nbsp;основы и&nbsp;подключайте части, когда они понадобятся. Лишнее можно отключить, заказы и&nbsp;клиенты останутся на&nbsp;месте.</p>
+        </header>
+
+        <div class="builder" data-builder>
+          <form class="b-form" data-reveal>
+            <p class="b-base"><svg aria-hidden="true"><use href="#i-check" /></svg><span><b>Основа</b>Заказы, каталог, клиенты, сотрудники и&nbsp;панель управления. Есть у&nbsp;всех.</span></p>
+            <fieldset data-need-one>
+              <legend>Где заказывают <small>хотя&nbsp;бы одно</small></legend>
+              <div class="b-parts">
+                <label class="b-part"><input type="checkbox" name="part" value="app" data-name="Приложение"><span><svg aria-hidden="true"><use href="#p-app" /></svg><span><b>Приложение</b>iPhone и&nbsp;Android</span><i aria-hidden="true"></i></span></label>
+                <label class="b-part"><input type="checkbox" name="part" value="site" data-name="Сайт для заказов" checked><span><svg aria-hidden="true"><use href="#p-site" /></svg><span><b>Сайт для&nbsp;заказов</b>На&nbsp;вашем домене</span><i aria-hidden="true"></i></span></label>
+                <label class="b-part b-part--wide"><input type="checkbox" name="part" value="assistant" data-name="ИИ-ассистент" checked><span><svg aria-hidden="true"><use href="#p-assistant" /></svg><span><b>ИИ-ассистент</b>Отвечает и&nbsp;принимает заказы в&nbsp;чатах<em><img src="/ai-assistant/img/telegram.svg" alt="Telegram" width="22" height="22" loading="lazy"><img src="/ai-assistant/img/whatsapp.svg" alt="WhatsApp" width="22" height="22" loading="lazy"><img src="/ai-assistant/img/max.webp" alt="MAX" width="22" height="22" loading="lazy"><img src="/ai-assistant/img/vk.svg" alt="VK" width="22" height="22" loading="lazy"><img src="/ai-assistant/img/bystrogram.svg?v=2" alt="Быстрограм" width="22" height="22" loading="lazy"></em></span><i aria-hidden="true"></i></span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Продажи</legend>
+              <div class="b-parts">
+                <label class="b-part"><input type="checkbox" name="part" value="pay" data-name="Онлайн-оплата" checked><span><svg aria-hidden="true"><use href="#p-pay" /></svg><span><b>Онлайн-оплата</b>Карта и&nbsp;СБП</span><i aria-hidden="true"></i></span></label>
+                <label class="b-part"><input type="checkbox" name="part" value="bonus" data-name="Бонусы"><span><svg aria-hidden="true"><use href="#p-bonus" /></svg><span><b>Бонусы</b>Баллы за&nbsp;заказы</span><i aria-hidden="true"></i></span></label>
+                <label class="b-part"><input type="checkbox" name="part" value="push" data-name="Рассылки"><span><svg aria-hidden="true"><use href="#p-push" /></svg><span><b>Рассылки</b>Акции и&nbsp;напоминания</span><i aria-hidden="true"></i></span></label>
+                <label class="b-part"><input type="checkbox" name="part" value="reviews" data-name="Отзывы"><span><svg aria-hidden="true"><use href="#p-reviews" /></svg><span><b>Отзывы</b>Оценки после заказа</span><i aria-hidden="true"></i></span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Связь с&nbsp;другими системами</legend>
+              <div class="b-parts">
+                <label class="b-part"><input type="checkbox" name="part" value="pos" data-name="Касса"><span><svg aria-hidden="true"><use href="#p-pos" /></svg><span><b>Касса</b>iiko, r_keeper</span><i aria-hidden="true"></i></span></label>
+                <label class="b-part"><input type="checkbox" name="part" value="stock" data-name="Склад" checked><span><svg aria-hidden="true"><use href="#p-stock" /></svg><span><b>Склад</b>МойСклад</span><i aria-hidden="true"></i></span></label>
+                <label class="b-part"><input type="checkbox" name="part" value="crm" data-name="CRM"><span><svg aria-hidden="true"><use href="#p-crm" /></svg><span><b>CRM</b>Битрикс24, amoCRM</span><i aria-hidden="true"></i></span></label>
+                <label class="b-part"><input type="checkbox" name="part" value="api" data-name="API"><span><svg aria-hidden="true"><use href="#p-api" /></svg><span><b>API</b>Для&nbsp;ваших программ</span><i aria-hidden="true"></i></span></label>
+              </div>
+            </fieldset>
+          </form>
+          <div class="b-side" data-reveal style="--d: 1">
+            <div class="b-panel">
+              <p class="b-bar" aria-hidden="true"><i></i><i></i><i></i></p>
+              <h3>Ваша панель</h3>
+              <ul>
+                <li><svg aria-hidden="true"><use href="#p-orders" /></svg>Заказы</li>
+                <li><svg aria-hidden="true"><use href="#p-catalog" /></svg>Каталог</li>
+                <li><svg aria-hidden="true"><use href="#p-clients" /></svg>Клиенты</li>
+                <li><svg aria-hidden="true"><use href="#p-staff" /></svg>Сотрудники</li>
+                <li class="b-added" data-row="app" hidden><svg aria-hidden="true"><use href="#p-app" /></svg>Приложение</li>
+                <li class="b-added" data-row="site"><svg aria-hidden="true"><use href="#p-site" /></svg>Сайт</li>
+                <li class="b-added" data-row="assistant"><svg aria-hidden="true"><use href="#p-assistant" /></svg>Чаты</li>
+                <li class="b-added" data-row="pay"><svg aria-hidden="true"><use href="#p-pay" /></svg>Оплата</li>
+                <li class="b-added" data-row="bonus" hidden><svg aria-hidden="true"><use href="#p-bonus" /></svg>Бонусы</li>
+                <li class="b-added" data-row="push" hidden><svg aria-hidden="true"><use href="#p-push" /></svg>Рассылки</li>
+                <li class="b-added" data-row="reviews" hidden><svg aria-hidden="true"><use href="#p-reviews" /></svg>Отзывы</li>
+                <li class="b-added" data-row="pos" hidden><svg aria-hidden="true"><use href="#p-pos" /></svg>Касса</li>
+                <li class="b-added" data-row="stock"><svg aria-hidden="true"><use href="#p-stock" /></svg>Склад</li>
+                <li class="b-added" data-row="crm" hidden><svg aria-hidden="true"><use href="#p-crm" /></svg>CRM</li>
+                <li class="b-added" data-row="api" hidden><svg aria-hidden="true"><use href="#p-api" /></svg>API</li>
+              </ul>
+            </div>
+            <p class="b-count" role="status" data-count></p>
+            <a class="btn btn--accent btn--lg btn--block" href="https://t.me/avoc0der" target="_blank" rel="noopener" data-builder-link><svg class="btn-glyph" aria-hidden="true"><use href="#i-telegram" /></svg>Обсудить этот набор</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAUNCH -->
+    <section class="section" id="launch" aria-labelledby="launch-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-label" data-reveal><span>06</span>Запуск</p>
+          <h2 class="h2" id="launch-title" data-reveal style="--d: 1">Четыре шага до&nbsp;первого диалога</h2>
+        </header>
+        <ol class="steps r-steps">
+          <li class="step" data-reveal style="--d: 0"><span class="step-num">1</span><h3 class="step-title">Материалы</h3><p>Собираем прайс, правила и&nbsp;настоящие вопросы ваших клиентов.</p><p class="step-out">Итог: список тем для&nbsp;ассистента</p></li>
+          <li class="step" data-reveal style="--d: 1"><span class="step-num">2</span><h3 class="step-title">Сценарии</h3><p>Решаем, что&nbsp;ассистент делает сам, а&nbsp;когда зовёт человека.</p><p class="step-out">Итог: черновик, с&nbsp;которым можно поговорить</p></li>
+          <li class="step" data-reveal style="--d: 2"><span class="step-num">3</span><h3 class="step-title">Проверка</h3><p>Ваша команда пишет ассистенту как&nbsp;клиент, мы правим ответы.</p><p class="step-out">Итог: ассистент готов к&nbsp;первым клиентам</p></li>
+          <li class="step" data-reveal style="--d: 3"><span class="step-num">4</span><h3 class="step-title">Запуск</h3><p>Включаем ассистента в&nbsp;каналах, читаем диалоги и&nbsp;дополняем ответы.</p><p class="step-out">Итог: ассистент отвечает клиентам</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- QUESTIONS -->
+    <section class="section section--alt" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-label" data-reveal><span>07</span>Вопросы</p>
+          <h2 class="h2" id="faq-title" data-reveal style="--d: 1">Что&nbsp;обычно спрашивают</h2>
+        </header>
+        <div class="r-faq" data-reveal>
+          <details><summary>Ассистент может ответить неправильно?<svg aria-hidden="true"><use href="#i-plus" /></svg></summary><p>Сценарии на&nbsp;кнопках говорят только то, что&nbsp;мы с&nbsp;вами согласовали. ИИ опирается на&nbsp;ваши материалы и&nbsp;зовёт человека, если ответа в&nbsp;них нет. Ошибиться он всё&nbsp;же может, поэтому запись, заказ и&nbsp;оплату всегда ведут сценарии.</p></details>
+          <details><summary>Клиент узнает, что&nbsp;ему отвечает ИИ?<svg aria-hidden="true"><use href="#i-plus" /></svg></summary><p>Решаете вы. Ассистент может сказать об&nbsp;этом сразу или&nbsp;писать от&nbsp;имени сотрудника. На&nbsp;прямой вопрос он всегда честно ответит, что&nbsp;он&nbsp;ИИ. Если закон требует предупреждать, как&nbsp;в&nbsp;странах ЕС, включаем предупреждение. Когда возникает проблема, ассистент в&nbsp;любом случае зовёт человека.</p></details>
+          <details><summary>С&nbsp;какого канала начать?<svg aria-hidden="true"><use href="#i-plus" /></svg></summary><p>С&nbsp;того, где вам уже пишут. Сценарии общие, поэтому остальные каналы можно добавить позже. Для&nbsp;MAX нужен подтверждённый профиль организации, с&nbsp;ним поможем.</p></details>
+          <details><summary>Где хранится переписка?<svg aria-hidden="true"><use href="#i-plus" /></svg></summary><p>В&nbsp;отдельной базе на&nbsp;сервере в&nbsp;России. Если подключаем ИИ, заранее согласуем с&nbsp;вами модель и&nbsp;то, какие данные она получает.</p></details>
+          <details><summary>Чей будет ассистент?<svg aria-hidden="true"><use href="#i-plus" /></svg></summary><p>Ваш. Аккаунты ассистента оформляются на&nbsp;вас, а&nbsp;переписку и&nbsp;базу клиентов можно выгрузить.</p></details>
+          <details><summary>Чем это лучше конструктора?<svg aria-hidden="true"><use href="#i-plus" /></svg></summary><p>В&nbsp;конструкторе ассистента собирает и&nbsp;поддерживает ваша команда. Здесь это делаем мы и&nbsp;дописываем то, чего в&nbsp;конструкторах нет.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact" data-reveal>
+          <p class="section-label section-label--ink"><span>08</span>Контакты</p>
+          <h2 class="contact-title" id="contact-title">Расскажите, о&nbsp;чём вас спрашивают</h2>
+          <p class="contact-lead">Пришлите пять частых вопросов от&nbsp;клиентов. Подскажем, с&nbsp;чего начать, и&nbsp;назовём цену.</p>
+          <div class="contact-actions">
+            <a class="contact-btn" href="https://t.me/avoc0der" target="_blank" rel="noopener">
+              <svg class="contact-btn-glyph" aria-hidden="true"><use href="#i-telegram" /></svg>
+              <span class="contact-btn-text"><b>Telegram</b><span>@avoc0der</span></span>
+              <span class="contact-btn-arrow" aria-hidden="true"><svg><use href="#i-arrow-ur" /></svg></span>
+            </a>
+            <a class="contact-btn" href="https://wa.me/79286404000" target="_blank" rel="noopener">
+              <svg class="contact-btn-glyph" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+              <span class="contact-btn-text"><b>WhatsApp</b><span>+7&nbsp;928&nbsp;640-40-00</span></span>
+              <span class="contact-btn-arrow" aria-hidden="true"><svg><use href="#i-arrow-ur" /></svg></span>
+            </a>
+          </div>
+          <a class="contact-alt" href="/#projects">Другие работы студии <svg aria-hidden="true"><use href="#i-arrow-r" /></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="/" aria-label="Govza Labs — на главную">
+            <svg class="brand-mark" aria-hidden="true"><use href="#i-mark" /></svg>
+            <span class="brand-name">Govza Labs</span>
+          </a>
+          <p>Дизайн. Код. Продукт.</p>
+        </div>
+        <nav class="footer-col" aria-label="Разделы сайта">
+          <h3>Разделы</h3>
+          <a href="/#services">Сервисы</a>
+          <a href="/#solutions">Решения</a>
+          <a href="/#custom">Разработка</a>
+          <a href="/#projects">Работы</a>
+          <a href="/#process">Процесс</a>
+          <a href="/#about">О студии</a>
+        </nav>
+        <div class="footer-col">
+          <h3>Govza ИИ-ассистент</h3>
+          <a href="#features">Возможности</a>
+          <a href="#parts">Состав</a>
+        </div>
+        <div class="footer-col">
+          <h3>Связаться</h3>
+          <a href="https://t.me/avoc0der" target="_blank" rel="noopener">Telegram</a>
+          <a href="https://wa.me/79286404000" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+
+      <p class="footer-wordmark" aria-hidden="true">Govza Labs</p>
+
+      <address class="footer-legal">
+        <p>
+          <b>Govza Labs, LLC</b>
+          <a href="tel:+79286404000">+7 (928) 640-40-00</a>
+          <a href="mailto:info@govzalabs.ru">info@govzalabs.ru</a>
+        </p>
+        <p>
+          <b>Юр. адрес</b>
+          <span>131 Continental Dr, Ste 305</span>
+          <span>Newark, DE 19713, USA</span>
+        </p>
+        <p>
+          <b>Офис</b>
+          <span>Mahmoud Sedik 901, New Cairo</span>
+          <span>Cairo Governorate 11835, Egypt</span>
+        </p>
+      </address>
+
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Govza Labs, LLC</span>
+        <button class="theme-switch" type="button" data-theme-toggle>
+          <svg aria-hidden="true"><use href="#i-theme" /></svg>
+          <span data-theme-label>Тема</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

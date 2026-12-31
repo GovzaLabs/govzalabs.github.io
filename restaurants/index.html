@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Своё приложение доставки для ресторана | Govza Labs</title>
+  <title>Govza Ресторан: своё приложение доставки для ресторана | Govza Labs</title>
   <meta name="description" content="Готовая платформа под брендом вашего ресторана: приложения для iPhone и Android, сайт для заказов и панель управления. Связь с кассой, оплата картой и СБП.">
   <link rel="canonical" href="https://govzalabs.ru/restaurants/">
 
@@ -12,7 +12,7 @@
   <meta property="og:site_name" content="Govza Labs">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:url" content="https://govzalabs.ru/restaurants/">
-  <meta property="og:title" content="Своё приложение доставки для вашего ресторана">
+  <meta property="og:title" content="Govza Ресторан: своё приложение доставки">
   <meta property="og:description" content="Приложения, сайт для заказов и панель управления под вашим брендом.">
   <meta property="og:image" content="https://govzalabs.ru/assets/img/og.jpg?v=3">
   <meta name="twitter:card" content="summary_large_image">
@@ -40,10 +40,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400..700&family=Wix+Madefor+Display:wght@500..800&display=swap">
-  <link rel="stylesheet" href="/assets/css/site.css?v=8">
-  <link rel="stylesheet" href="/restaurants/restaurants.css?v=3">
+  <link rel="stylesheet" href="/assets/css/site.css?v=9">
+  <link rel="stylesheet" href="/restaurants/restaurants.css?v=4">
+  <link rel="stylesheet" href="/assets/css/builder.css?v=2">
 
-  <script defer src="/assets/js/site.js"></script>
+  <script defer src="/assets/js/site.js?v=2"></script>
+  <script defer src="/assets/js/builder.js?v=2"></script>
   <script defer src="/restaurants/restaurants.js?v=2"></script>
   <script type="module" async src="/assets/js/analytics.js"></script>
 </head>
@@ -83,6 +85,73 @@
     <symbol id="i-arrow-d" viewBox="0 0 24 24">
       <path d="M12 4.5v15M6 13.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
     </symbol>
+    <!-- The platform's parts and the menus: Lucide (ISC) -->
+    <symbol id="p-app" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /><path d="M12 18h.01" /></g>
+    </symbol>
+    <symbol id="p-site" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></g>
+    </symbol>
+    <symbol id="p-assistant" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /><path d="M8 12h.01" /><path d="M12 12h.01" /><path d="M16 12h.01" /></g>
+    </symbol>
+    <symbol id="p-pay" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2" /><line x1="2" x2="22" y1="10" y2="10" /><path d="M6 14h2" /></g>
+    </symbol>
+    <symbol id="p-bonus" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14" /><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /><rect x="3" y="7" width="18" height="4" rx="1" /></g>
+    </symbol>
+    <symbol id="p-push" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" /><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" /><path d="M8 6v8" /></g>
+    </symbol>
+    <symbol id="p-reviews" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></g>
+    </symbol>
+    <symbol id="p-pos" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 16H8" /><path d="M14 8H8" /><path d="M16 12H8" /><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></g>
+    </symbol>
+    <symbol id="p-stock" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><polyline points="3.29 7 12 12 20.71 7" /><path d="m7.5 4.27 9 5.15" /></g>
+    </symbol>
+    <symbol id="p-crm" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2v2" /><path d="M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2" /><path d="M8 2v2" /><circle cx="12" cy="10" r="3" /><rect x="3" y="3" width="18" height="18" rx="2" /></g>
+    </symbol>
+    <symbol id="p-api" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6" /><path d="m8 6-6 6 6 6" /></g>
+    </symbol>
+    <symbol id="p-orders" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" /></g>
+    </symbol>
+    <symbol id="p-catalog" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></g>
+    </symbol>
+    <symbol id="p-clients" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></g>
+    </symbol>
+    <symbol id="p-staff" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 19a4 4 0 0 0-8 0" /><path d="M16 10h2" /><path d="M16 14h2" /><circle cx="9" cy="12" r="3" /><rect x="2" y="5" width="20" height="14" rx="2" /></g>
+    </symbol>
+    <symbol id="p-server" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /><rect width="20" height="8" x="2" y="14" rx="2" ry="2" /><line x1="6" x2="6.01" y1="6" y2="6" /><line x1="6" x2="6.01" y1="18" y2="18" /></g>
+    </symbol>
+    <symbol id="p-design" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></g>
+    </symbol>
+    <symbol id="p-store" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" /><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" /><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" /></g>
+    </symbol>
+    <symbol id="p-booking" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="m9 15 2 2 4-4" /></g>
+    </symbol>
+    <symbol id="p-truck" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></g>
+    </symbol>
+    <symbol id="p-food" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /><path d="M7 2v20" /><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7" /></g>
+    </symbol>
+    <symbol id="p-down" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></g>
+    </symbol>
   </svg>
 
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -95,9 +164,36 @@
       </a>
 
       <nav class="nav" aria-label="Разделы">
+        <div class="nav-drop" data-drop>
+          <button type="button" aria-expanded="false" aria-controls="drop-services">Сервисы<svg aria-hidden="true"><use href="#p-down" /></svg></button>
+          <div class="drop drop--wide" id="drop-services">
+            <div>
+              <p>Платформа</p>
+              <a href="/#services"><span class="drop-icon drop-icon--blue"><svg aria-hidden="true"><use href="#p-app" /></svg></span><span><b>Приложения</b>Для&nbsp;iPhone, Android и&nbsp;веб</span></a>
+              <a href="/ai-assistant/"><span class="drop-icon drop-icon--violet"><svg aria-hidden="true"><use href="#p-assistant" /></svg></span><span><b>ИИ-ассистент</b>Telegram, WhatsApp, MAX, VK</span></a>
+            </div>
+            <div>
+              <p>Разработка на&nbsp;заказ</p>
+              <a href="/#custom"><span class="drop-icon drop-icon--orange"><svg aria-hidden="true"><use href="#p-app" /></svg></span><span><b>Мобильные приложения</b>Swift, Kotlin, Flutter</span></a>
+              <a href="/#custom"><span class="drop-icon drop-icon--teal"><svg aria-hidden="true"><use href="#p-site" /></svg></span><span><b>Сайты и&nbsp;веб-сервисы</b>И&nbsp;личные кабинеты</span></a>
+              <a href="/#custom"><span class="drop-icon drop-icon--indigo"><svg aria-hidden="true"><use href="#p-server" /></svg></span><span><b>Сервер и&nbsp;интеграции</b>Бэкенд и&nbsp;админ-панели</span></a>
+              <a href="/#custom"><span class="drop-icon drop-icon--pink"><svg aria-hidden="true"><use href="#p-design" /></svg></span><span><b>Дизайн</b>Интерфейсы и&nbsp;логотипы</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-drop" data-drop>
+          <button type="button" aria-expanded="false" aria-controls="drop-solutions">Решения<svg aria-hidden="true"><use href="#p-down" /></svg></button>
+          <div class="drop" id="drop-solutions">
+            <div>
+              <a href="/restaurants/"><span class="drop-icon drop-icon--orange"><svg aria-hidden="true"><use href="#p-food" /></svg></span><span><b>Кафе и&nbsp;ресторанам</b>Своя доставка, бонусы, iiko</span></a>
+              <a href="/ai-assistant/"><span class="drop-icon drop-icon--green"><svg aria-hidden="true"><use href="#p-store" /></svg></span><span><b>Магазинам</b>Заказы из&nbsp;чатов, МойСклад</span></a>
+              <a href="/ai-assistant/"><span class="drop-icon drop-icon--blue"><svg aria-hidden="true"><use href="#p-booking" /></svg></span><span><b>Клиникам и&nbsp;мастерским</b>Запись и&nbsp;ответы в&nbsp;чатах</span></a>
+              <a href="https://govza.app/platform" target="_blank" rel="noopener"><span class="drop-icon drop-icon--violet"><svg aria-hidden="true"><use href="#p-truck" /></svg></span><span><b>Службам доставки</b>Приложение и&nbsp;диспетчерская</span></a>
+            </div>
+          </div>
+        </div>
         <a href="#features" data-nav="features">Возможности</a>
-        <a href="#tiers" data-nav="tiers">Тарифы</a>
-        <a href="#launch" data-nav="launch">Запуск</a>
+        <a href="#parts" data-nav="parts">Состав</a>
         <a href="#faq" data-nav="faq">Вопросы</a>
       </nav>
 
@@ -120,12 +216,13 @@
   <div class="menu" id="site-menu" data-menu hidden>
     <nav class="menu-nav" aria-label="Меню">
       <a href="#features" style="--d: 0"><span>01</span>Возможности</a>
-      <a href="#tiers" style="--d: 1"><span>02</span>Тарифы</a>
+      <a href="#parts" style="--d: 1"><span>02</span>Состав</a>
       <a href="#launch" style="--d: 2"><span>03</span>Запуск</a>
       <a href="#faq" style="--d: 3"><span>04</span>Вопросы</a>
-      <a href="#contact" style="--d: 4"><span>05</span>Контакты</a>
+      <a href="/#services" style="--d: 4"><span>05</span>Все сервисы</a>
+      <a href="/#solutions" style="--d: 5"><span>06</span>Другие решения</a>
     </nav>
-    <div class="menu-foot" style="--d: 5">
+    <div class="menu-foot" style="--d: 6">
       <a class="btn btn--accent btn--block" href="https://t.me/avoc0der" target="_blank" rel="noopener">
         <svg class="btn-glyph" aria-hidden="true"><use href="#i-telegram" /></svg>
         Написать в Telegram
@@ -142,11 +239,12 @@
     <section class="hero r-hero" aria-labelledby="page-title">
       <div class="container hero-grid">
         <div class="hero-copy">
+          <p class="eyebrow hero-in" style="--d: 0"><span class="live-dot" aria-hidden="true"></span>Govza Ресторан</p>
           <h1 class="display hero-in" id="page-title" style="--d: 0">Своё приложение доставки для&nbsp;вашего ресторана</h1>
           <p class="lead hero-in" style="--d: 1">Готовая платформа под вашим брендом: приложения для&nbsp;iPhone и&nbsp;Android, сайт для&nbsp;заказов и&nbsp;панель, из&nbsp;которой всем управляет ваша команда.</p>
           <div class="hero-actions hero-in" style="--d: 2">
             <a class="btn btn--accent btn--lg" href="https://t.me/avoc0der" target="_blank" rel="noopener"><svg class="btn-glyph" aria-hidden="true"><use href="#i-telegram" /></svg>Обсудить запуск</a>
-            <a class="btn btn--ghost btn--lg" href="#tiers">Сравнить тарифы<span class="btn-icon"><svg aria-hidden="true"><use href="#i-arrow-d" /></svg></span></a>
+            <a class="btn btn--ghost btn--lg" href="#parts">Собрать свой набор<span class="btn-icon"><svg aria-hidden="true"><use href="#i-arrow-d" /></svg></span></a>
           </div>
         </div>
 
@@ -275,56 +373,70 @@
       </div>
     </section>
 
-    <!-- TIERS -->
-    <section class="section" id="tiers" aria-labelledby="tiers-title">
+    <!-- PARTS -->
+    <section class="section" id="parts" aria-labelledby="parts-title">
       <div class="container">
         <header class="section-head">
-          <p class="section-label" data-reveal><span>04</span>Тарифы</p>
-          <h2 class="h2" id="tiers-title" data-reveal style="--d: 1">Начните с&nbsp;нужного</h2>
-          <p class="section-lead" data-reveal style="--d: 2">Перейти на&nbsp;следующий тариф можно в&nbsp;любой момент: меню, гости и&nbsp;заказы останутся на&nbsp;месте.</p>
+          <p class="section-label" data-reveal><span>04</span>Платформа</p>
+          <h2 class="h2" id="parts-title" data-reveal style="--d: 1">Берите только нужное</h2>
+          <p class="section-lead" data-reveal style="--d: 2">Начните с&nbsp;основы и&nbsp;подключайте части, когда они понадобятся. Лишнее можно отключить, заказы и&nbsp;клиенты останутся на&nbsp;месте.</p>
         </header>
-        <div class="r-tiers">
-          <article class="r-tier" data-reveal style="--d: 0">
-            <h3>Сайт</h3><p>Для&nbsp;одного заведения, которому пора принимать заказы самому.</p>
-            <ul><li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Сайт для&nbsp;заказов на&nbsp;вашем домене</span></li><li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Панель управления</span></li><li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Связь с&nbsp;кассой</span></li><li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Оплата картой и&nbsp;СБП</span></li><li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Баллы, зоны доставки, филиалы</span></li></ul>
-            <a class="btn btn--ghost btn--block" href="https://t.me/avoc0der" target="_blank" rel="noopener" aria-label="Узнать цену тарифа «Сайт»">Узнать цену</a>
-          </article>
-          <article class="r-tier r-tier--main" data-reveal style="--d: 1">
-            <h3>Приложение</h3><p>Для&nbsp;ресторана, к&nbsp;которому возвращаются.</p>
-            <ul><li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Всё из&nbsp;тарифа «Сайт»</span></li><li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Приложения для&nbsp;iPhone и&nbsp;Android</span></li><li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Уведомления и&nbsp;заказ на&nbsp;экране блокировки</span></li><li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Истории, рассылки, допродажи</span></li><li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Отзывы и&nbsp;аналитика</span></li></ul>
-            <a class="btn btn--accent btn--block" href="https://t.me/avoc0der" target="_blank" rel="noopener" aria-label="Узнать цену тарифа «Приложение»">Узнать цену</a>
-          </article>
-          <article class="r-tier" data-reveal style="--d: 2">
-            <h3>Сеть</h3><p>Для&nbsp;нескольких филиалов и&nbsp;отдельной команды маркетинга.</p>
-            <ul><li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Всё из&nbsp;тарифа «Приложение»</span></li><li><svg aria-hidden="true"><use href="#i-check" /></svg><span>ИИ-ассистенты</span></li><li><svg aria-hidden="true"><use href="#i-check" /></svg><span>API для&nbsp;партнёров и&nbsp;своих программ</span></li><li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Страницы в&nbsp;магазинах приложений из&nbsp;панели</span></li><li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Доработки под ваши процессы</span></li></ul>
-            <a class="btn btn--ghost btn--block" href="https://t.me/avoc0der" target="_blank" rel="noopener" aria-label="Узнать цену тарифа «Сеть»">Узнать цену</a>
-          </article>
-        </div>
-        <div class="r-compare" tabindex="0" role="region" aria-label="Сравнение тарифов">
-          <table>
-            <caption>Сравнение тарифов</caption>
-            <thead><tr><td></td><th scope="col">Сайт</th><th scope="col">Приложение</th><th scope="col">Сеть</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Сайт для&nbsp;заказов</th><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td></tr>
-              <tr><th scope="row">Панель и&nbsp;роли сотрудников</th><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td></tr>
-              <tr><th scope="row">Связь с&nbsp;кассой</th><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td></tr>
-              <tr><th scope="row">Оплата картой и&nbsp;СБП</th><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td></tr>
-              <tr><th scope="row">Программа лояльности</th><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td></tr>
-              <tr><th scope="row">Филиалы и&nbsp;зоны доставки</th><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td></tr>
-              <tr><th scope="row">Приложения для&nbsp;iPhone и&nbsp;Android</th><td class="is-no"><span aria-hidden="true">—</span><span class="sr-only">Нет</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td></tr>
-              <tr><th scope="row">Заказ на&nbsp;экране блокировки</th><td class="is-no"><span aria-hidden="true">—</span><span class="sr-only">Нет</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td></tr>
-              <tr><th scope="row">Истории и&nbsp;заставка</th><td class="is-no"><span aria-hidden="true">—</span><span class="sr-only">Нет</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td></tr>
-              <tr><th scope="row">Рассылки</th><td class="is-no"><span aria-hidden="true">—</span><span class="sr-only">Нет</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td></tr>
-              <tr><th scope="row">Допродажи в&nbsp;корзине</th><td class="is-no"><span aria-hidden="true">—</span><span class="sr-only">Нет</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td></tr>
-              <tr><th scope="row">Отзывы гостей</th><td class="is-no"><span aria-hidden="true">—</span><span class="sr-only">Нет</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td></tr>
-              <tr><th scope="row">Аналитика</th><td class="is-no"><span aria-hidden="true">—</span><span class="sr-only">Нет</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td></tr>
-              <tr><th scope="row">Скриншоты и&nbsp;тексты для&nbsp;магазинов</th><td class="is-no"><span aria-hidden="true">—</span><span class="sr-only">Нет</span></td><td class="is-no"><span aria-hidden="true">—</span><span class="sr-only">Нет</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td></tr>
-              <tr><th scope="row">ИИ-ассистенты</th><td class="is-no"><span aria-hidden="true">—</span><span class="sr-only">Нет</span></td><td class="is-no"><span aria-hidden="true">—</span><span class="sr-only">Нет</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td></tr>
-              <tr><th scope="row">API для&nbsp;партнёров</th><td class="is-no"><span aria-hidden="true">—</span><span class="sr-only">Нет</span></td><td class="is-no"><span aria-hidden="true">—</span><span class="sr-only">Нет</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td></tr>
-              <tr><th scope="row">Панель на&nbsp;вашем домене</th><td class="is-no"><span aria-hidden="true">—</span><span class="sr-only">Нет</span></td><td class="is-no"><span aria-hidden="true">—</span><span class="sr-only">Нет</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td></tr>
-              <tr><th scope="row">Индивидуальные доработки</th><td class="is-no"><span aria-hidden="true">—</span><span class="sr-only">Нет</span></td><td class="is-no"><span aria-hidden="true">—</span><span class="sr-only">Нет</span></td><td><svg aria-hidden="true"><use href="#i-check" /></svg><span class="sr-only">Есть</span></td></tr>
-            </tbody>
-          </table>
+
+        <div class="builder" data-builder>
+          <form class="b-form" data-reveal>
+            <p class="b-base"><svg aria-hidden="true"><use href="#i-check" /></svg><span><b>Основа</b>Заказы, каталог, клиенты, сотрудники и&nbsp;панель управления. Есть у&nbsp;всех.</span></p>
+            <fieldset data-need-one>
+              <legend>Где заказывают <small>хотя&nbsp;бы одно</small></legend>
+              <div class="b-parts">
+                <label class="b-part"><input type="checkbox" name="part" value="app" data-name="Приложение" checked><span><svg aria-hidden="true"><use href="#p-app" /></svg><span><b>Приложение</b>iPhone и&nbsp;Android</span><i aria-hidden="true"></i></span></label>
+                <label class="b-part"><input type="checkbox" name="part" value="site" data-name="Сайт для заказов" checked><span><svg aria-hidden="true"><use href="#p-site" /></svg><span><b>Сайт для&nbsp;заказов</b>На&nbsp;вашем домене</span><i aria-hidden="true"></i></span></label>
+                <label class="b-part b-part--wide"><input type="checkbox" name="part" value="assistant" data-name="ИИ-ассистент"><span><svg aria-hidden="true"><use href="#p-assistant" /></svg><span><b>ИИ-ассистент</b>Отвечает и&nbsp;принимает заказы в&nbsp;чатах<em><img src="/ai-assistant/img/telegram.svg" alt="Telegram" width="22" height="22" loading="lazy"><img src="/ai-assistant/img/whatsapp.svg" alt="WhatsApp" width="22" height="22" loading="lazy"><img src="/ai-assistant/img/max.webp" alt="MAX" width="22" height="22" loading="lazy"><img src="/ai-assistant/img/vk.svg" alt="VK" width="22" height="22" loading="lazy"><img src="/ai-assistant/img/bystrogram.svg?v=2" alt="Быстрограм" width="22" height="22" loading="lazy"></em></span><i aria-hidden="true"></i></span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Продажи</legend>
+              <div class="b-parts">
+                <label class="b-part"><input type="checkbox" name="part" value="pay" data-name="Онлайн-оплата" checked><span><svg aria-hidden="true"><use href="#p-pay" /></svg><span><b>Онлайн-оплата</b>Карта и&nbsp;СБП</span><i aria-hidden="true"></i></span></label>
+                <label class="b-part"><input type="checkbox" name="part" value="bonus" data-name="Бонусы" checked><span><svg aria-hidden="true"><use href="#p-bonus" /></svg><span><b>Бонусы</b>Баллы за&nbsp;заказы</span><i aria-hidden="true"></i></span></label>
+                <label class="b-part"><input type="checkbox" name="part" value="push" data-name="Рассылки" checked><span><svg aria-hidden="true"><use href="#p-push" /></svg><span><b>Рассылки</b>Акции и&nbsp;напоминания</span><i aria-hidden="true"></i></span></label>
+                <label class="b-part"><input type="checkbox" name="part" value="reviews" data-name="Отзывы"><span><svg aria-hidden="true"><use href="#p-reviews" /></svg><span><b>Отзывы</b>Оценки после заказа</span><i aria-hidden="true"></i></span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Связь с&nbsp;другими системами</legend>
+              <div class="b-parts">
+                <label class="b-part"><input type="checkbox" name="part" value="pos" data-name="Касса" checked><span><svg aria-hidden="true"><use href="#p-pos" /></svg><span><b>Касса</b>iiko, r_keeper</span><i aria-hidden="true"></i></span></label>
+                <label class="b-part"><input type="checkbox" name="part" value="stock" data-name="Склад"><span><svg aria-hidden="true"><use href="#p-stock" /></svg><span><b>Склад</b>МойСклад</span><i aria-hidden="true"></i></span></label>
+                <label class="b-part"><input type="checkbox" name="part" value="crm" data-name="CRM"><span><svg aria-hidden="true"><use href="#p-crm" /></svg><span><b>CRM</b>Битрикс24, amoCRM</span><i aria-hidden="true"></i></span></label>
+                <label class="b-part"><input type="checkbox" name="part" value="api" data-name="API"><span><svg aria-hidden="true"><use href="#p-api" /></svg><span><b>API</b>Для&nbsp;ваших программ</span><i aria-hidden="true"></i></span></label>
+              </div>
+            </fieldset>
+          </form>
+          <div class="b-side" data-reveal style="--d: 1">
+            <div class="b-panel">
+              <p class="b-bar" aria-hidden="true"><i></i><i></i><i></i></p>
+              <h3>Ваша панель</h3>
+              <ul>
+                <li><svg aria-hidden="true"><use href="#p-orders" /></svg>Заказы</li>
+                <li><svg aria-hidden="true"><use href="#p-catalog" /></svg>Каталог</li>
+                <li><svg aria-hidden="true"><use href="#p-clients" /></svg>Клиенты</li>
+                <li><svg aria-hidden="true"><use href="#p-staff" /></svg>Сотрудники</li>
+                <li class="b-added" data-row="app"><svg aria-hidden="true"><use href="#p-app" /></svg>Приложение</li>
+                <li class="b-added" data-row="site"><svg aria-hidden="true"><use href="#p-site" /></svg>Сайт</li>
+                <li class="b-added" data-row="assistant" hidden><svg aria-hidden="true"><use href="#p-assistant" /></svg>Чаты</li>
+                <li class="b-added" data-row="pay"><svg aria-hidden="true"><use href="#p-pay" /></svg>Оплата</li>
+                <li class="b-added" data-row="bonus"><svg aria-hidden="true"><use href="#p-bonus" /></svg>Бонусы</li>
+                <li class="b-added" data-row="push"><svg aria-hidden="true"><use href="#p-push" /></svg>Рассылки</li>
+                <li class="b-added" data-row="reviews" hidden><svg aria-hidden="true"><use href="#p-reviews" /></svg>Отзывы</li>
+                <li class="b-added" data-row="pos"><svg aria-hidden="true"><use href="#p-pos" /></svg>Касса</li>
+                <li class="b-added" data-row="stock" hidden><svg aria-hidden="true"><use href="#p-stock" /></svg>Склад</li>
+                <li class="b-added" data-row="crm" hidden><svg aria-hidden="true"><use href="#p-crm" /></svg>CRM</li>
+                <li class="b-added" data-row="api" hidden><svg aria-hidden="true"><use href="#p-api" /></svg>API</li>
+              </ul>
+            </div>
+            <p class="b-count" role="status" data-count></p>
+            <a class="btn btn--accent btn--lg btn--block" href="https://t.me/avoc0der" target="_blank" rel="noopener" data-builder-link><svg class="btn-glyph" aria-hidden="true"><use href="#i-telegram" /></svg>Обсудить этот набор</a>
+          </div>
         </div>
       </div>
     </section>
@@ -366,7 +478,7 @@
         <div class="contact" data-reveal>
           <p class="section-label section-label--ink"><span>07</span>Контакты</p>
           <h2 class="contact-title" id="contact-title">Расскажите о&nbsp;своём ресторане</h2>
-          <p class="contact-lead">Напишите, сколько у&nbsp;вас филиалов и&nbsp;какая касса. Подскажем тариф и&nbsp;назовём цену.</p>
+          <p class="contact-lead">Напишите, сколько у&nbsp;вас филиалов и&nbsp;какая касса. Подскажем, с&nbsp;чего начать, и&nbsp;назовём цену.</p>
           <div class="contact-actions">
             <a class="contact-btn" href="https://t.me/avoc0der" target="_blank" rel="noopener">
               <svg class="contact-btn-glyph" aria-hidden="true"><use href="#i-telegram" /></svg>
@@ -397,15 +509,17 @@
         </div>
         <nav class="footer-col" aria-label="Разделы сайта">
           <h3>Разделы</h3>
+          <a href="/#services">Сервисы</a>
+          <a href="/#solutions">Решения</a>
+          <a href="/#custom">Разработка</a>
           <a href="/#projects">Работы</a>
-          <a href="/#services">Услуги</a>
           <a href="/#process">Процесс</a>
           <a href="/#about">О студии</a>
         </nav>
         <div class="footer-col">
-          <h3>Ресторанам</h3>
+          <h3>Govza Ресторан</h3>
           <a href="#features">Возможности</a>
-          <a href="#tiers">Тарифы</a>
+          <a href="#parts">Состав</a>
         </div>
         <div class="footer-col">
           <h3>Связаться</h3>

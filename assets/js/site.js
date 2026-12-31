@@ -75,6 +75,55 @@
     }).observe(sentinel);
   }
 
+  /* ---------- Header: drop-down menus ---------- */
+
+  // Opens under the pointer, or by a click, a tap or a key.
+  const drops = [...document.querySelectorAll('[data-drop]')];
+  const setDrop = (drop, open) => {
+    drop.classList.toggle('is-open', open);
+    drop.querySelector('button').setAttribute('aria-expanded', String(open));
+  };
+  const openDrop = (drop) => drops.forEach((other) => setDrop(other, other === drop));
+
+  drops.forEach((drop) => {
+    const button = drop.querySelector('button');
+    let hovered = false;
+    let timer;
+    drop.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      clearTimeout(timer);
+      hovered = true;
+      openDrop(drop);
+    });
+    drop.addEventListener('pointerleave', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      hovered = false;
+      timer = setTimeout(() => setDrop(drop, false), 160);
+    });
+    button.addEventListener('click', () => {
+      // The pointer has opened it already: a click must not shut it at once.
+      if (hovered || !drop.classList.contains('is-open')) openDrop(drop);
+      else setDrop(drop, false);
+    });
+    drop.addEventListener('focusout', (event) => {
+      if (event.relatedTarget && !drop.contains(event.relatedTarget)) setDrop(drop, false);
+    });
+    drop.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setDrop(drop, false);
+    });
+  });
+
+  document.addEventListener('pointerdown', (event) => {
+    if (!event.target.closest('[data-drop]')) openDrop(null);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const open = event.key === 'Escape' && drops.find((drop) => drop.classList.contains('is-open'));
+    if (!open) return;
+    setDrop(open, false);
+    if (open.contains(document.activeElement)) open.querySelector('button').focus();
+  });
+
   /* ---------- Mobile menu ---------- */
 
   const menu = document.querySelector('[data-menu]');

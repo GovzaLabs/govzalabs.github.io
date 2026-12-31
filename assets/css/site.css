@@ -626,6 +626,142 @@ p {
   }
 }
 
+/* ---------- Header: drop-down menus ---------- */
+
+.nav-drop {
+  position: relative;
+}
+
+.nav-drop > button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 12px 10px 14px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color 0.25s, background-color 0.25s;
+}
+
+.nav-drop > button:hover,
+.nav-drop.is-open > button,
+.nav-drop > button[aria-current="true"] {
+  color: var(--ink);
+}
+
+.nav-drop > button[aria-current="true"] {
+  background: var(--chip-bg);
+}
+
+.nav-drop > button svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.nav-drop.is-open > button svg {
+  transform: rotate(180deg);
+}
+
+.drop {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  display: grid;
+  gap: 8px;
+  width: 340px;
+  padding: 12px;
+  border-radius: 26px;
+  background: var(--surface-2);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-lg);
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(-50%, -6px);
+  transition: opacity 0.2s, transform 0.3s var(--ease-out), visibility 0s 0.2s;
+}
+
+/* Centred under its button, the wide menu would leave a small laptop's screen */
+@media (max-width: 1279px) {
+  .drop--wide {
+    left: 230px;
+  }
+}
+
+/* Keeps the menu open while the pointer crosses the gap */
+.drop::before {
+  content: '';
+  position: absolute;
+  inset: -14px 0 auto;
+  height: 14px;
+}
+
+.drop--wide {
+  grid-template-columns: 1fr 1fr;
+  width: 660px;
+}
+
+.nav-drop.is-open .drop {
+  visibility: visible;
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition: opacity 0.2s, transform 0.3s var(--ease-out);
+}
+
+.drop p {
+  margin: 8px 12px 6px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.nav .drop a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.nav .drop a:hover {
+  background: var(--chip-bg);
+  color: var(--muted);
+}
+
+.drop b {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.drop-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #FFF;
+}
+
+.drop-icon--blue { background: #2B6BFF; }
+.drop-icon--green { background: #12924F; }
+.drop-icon--violet { background: #8347FF; }
+.drop-icon--orange { background: #F04E0B; }
+.drop-icon--teal { background: #078A9E; }
+.drop-icon--indigo { background: #4B4FE8; }
+.drop-icon--pink { background: #E3317D; }
+
+.drop-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
 /* ---------- Mobile menu ---------- */
 
 .menu {
@@ -1450,6 +1586,10 @@ p {
   .case--narrow {
     grid-column: span 5;
   }
+
+  .case--half {
+    grid-column: span 6;
+  }
 }
 
 /* Double bezel: outer shell + inner core */
@@ -1629,7 +1769,7 @@ a.case-core:hover .case-arrow {
   --tint: #E4ECF9;
 }
 
-.media-azkar .shot {
+.media-shots .shot {
   position: absolute;
   width: 29%;
   height: auto;
@@ -1638,34 +1778,146 @@ a.case-core:hover .case-arrow {
   transition: transform 1s var(--ease-out);
 }
 
-.media-azkar .shot--c {
+.media-shots .shot--c {
   left: 35.5%;
   top: 9%;
   z-index: 2;
 }
 
-.media-azkar .shot--l {
+.media-shots .shot--l {
   left: 7%;
   top: 17%;
   transform: rotate(-5deg);
 }
 
-.media-azkar .shot--r {
+.media-shots .shot--r {
   right: 7%;
   top: 17%;
   transform: rotate(5deg);
 }
 
-.case-core:hover .media-azkar .shot--c {
+.case-core:hover .media-shots .shot--c {
   transform: translateY(-3%);
 }
 
-.case-core:hover .media-azkar .shot--l {
+.case-core:hover .media-shots .shot--l {
   transform: rotate(-7deg) translate(-5%, -1%);
 }
 
-.case-core:hover .media-azkar .shot--r {
+.case-core:hover .media-shots .shot--r {
   transform: rotate(7deg) translate(5%, -1%);
+}
+
+.media-restaurant {
+  --tint: #F7E3D3;
+}
+
+.media-restaurant .shot {
+  border-radius: 9% / 4.2%;
+  box-shadow: 0 0 0 1px rgba(120, 60, 20, 0.1), 0 30px 50px -26px rgba(120, 60, 20, 0.6);
+}
+
+/* A sample chat, light in both themes, as the screens beside it are */
+.media-assistant {
+  --tint: #DDE7E1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+@media (max-width: 899px) {
+  .media-assistant {
+    aspect-ratio: auto;
+    padding-block: 28px;
+  }
+}
+
+.chat-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(100%, 380px);
+}
+
+.chat-demo p {
+  align-self: flex-start;
+  max-width: 82%;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 18px 18px 18px 5px;
+  background: #FFF;
+  color: #1C1B19;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.chat-demo .chat-out {
+  align-self: flex-end;
+  border-radius: 18px 18px 5px 18px;
+  background: #1F5B45;
+  color: #FFF;
+}
+
+.chat-demo b {
+  display: block;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 11px;
+  background: #1F5B45;
+  color: #FFF;
+  font-weight: 600;
+  text-align: center;
+}
+
+.chat-apps {
+  display: flex;
+  gap: 12px;
+}
+
+/* Two cards side by side in a narrow window: no room for the icons, and the tags name the same apps */
+@media (min-width: 900px) and (max-width: 1239px) {
+  .chat-apps {
+    display: none;
+  }
+
+  .media-assistant {
+    padding: 14px 20px;
+  }
+
+  .chat-demo p {
+    font-size: 0.9rem;
+  }
+}
+
+.chat-apps img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.product-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  background: var(--accent);
+  color: var(--on-accent);
+  -webkit-mask: var(--icon-shape) center / 100% 100% no-repeat;
+  mask: var(--icon-shape) center / 100% 100% no-repeat;
+}
+
+.product-mark--assistant {
+  background: #1F5B45;
+  color: #FFF;
+}
+
+.product-mark svg {
+  width: 26px;
+  height: 26px;
 }
 
 .media-govza {
@@ -1684,6 +1936,63 @@ a.case-core:hover .case-arrow {
 
 .case-core:hover .media-govza img {
   transform: translate(-50%, -2%) scale(1.02);
+}
+
+.text-link {
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Solutions: the rest of the list ---------- */
+
+.s-more {
+  display: grid;
+  gap: 14px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.s-more a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: 18px;
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line-2);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--muted);
+  transition: box-shadow 0.25s;
+}
+
+.s-more a:hover {
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+
+.s-more b {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.s-more .s-arrow {
+  width: 18px;
+  height: 18px;
+  color: var(--ink);
+}
+
+@media (min-width: 900px) {
+  .s-more {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
 }
 
 /* ---------- Work: archive ---------- */
