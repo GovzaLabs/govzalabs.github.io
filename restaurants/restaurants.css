@@ -145,6 +145,8 @@
 }
 .r-group .r-works { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .r-group .r-works li { padding: 13px 18px; border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); font-weight: 600; }
+.r-group .c-works li { display: flex; align-items: center; gap: 10px; padding-left: 14px; }
+.c-works img, .c-works svg { flex: none; width: 22px; height: 22px; object-fit: contain; }
 
 /* ---------- Launch, questions ---------- */
 

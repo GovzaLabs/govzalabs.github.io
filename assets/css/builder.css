@@ -26,7 +26,6 @@
 .b-part input:checked + span i { background: var(--accent); }
 .b-part input:checked + span i::after { transform: translateX(16px); }
 .b-part input[data-last], .b-part input[data-last] + span { cursor: default; }
-.b-part input[data-last] + span i { opacity: 0.5; }
 .b-part input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .b-side { min-width: 0; }
@@ -47,7 +46,7 @@
 .b-part em img { width: 22px; height: 22px; object-fit: contain; }
 @media (min-width: 560px) {
   .b-part--wide { grid-column: 1 / -1; }
-  .b-part--wide > span > span { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px; }
+  .b-part--wide > span > span:has(em) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px; }
   .b-part--wide b { grid-column: 1; }
   .b-part--wide em { grid-area: 1 / 2 / span 2; margin: 0 6px 0 0; }
 }
@@ -56,6 +55,6 @@
   .builder { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 44px; }
   .b-side { position: sticky; top: 96px; }
   /* Room for every part, so the button does not move while parts are switched */
-  .b-panel ul { min-height: 424px; grid-auto-rows: min-content; }
+  .b-panel ul { min-height: 371px; grid-auto-rows: min-content; }
 }
 @media (prefers-reduced-motion: reduce) { .b-panel .b-added, .is-refused input[data-last] + span i { animation: none; } }

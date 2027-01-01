@@ -143,11 +143,8 @@
 
 /* ---------- Works with ---------- */
 
-.r-group .c-works li { display: flex; align-items: center; gap: 10px; padding-left: 14px; }
-.r-group .c-works .c-more { padding-inline: 6px; background: none; box-shadow: none; font-weight: 500; color: var(--muted); }
 .c-links { display: grid; gap: 22px; }
 .c-links h4 { margin: 0 0 10px; font: 500 0.9rem/1.3 var(--font-text); letter-spacing: 0; color: var(--muted); }
-.c-works img, .c-works svg { flex: none; width: 22px; height: 22px; object-fit: contain; }
 
 /* ---------- The team's side of the same chat ---------- */
 
